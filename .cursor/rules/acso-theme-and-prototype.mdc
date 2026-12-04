@@ -71,7 +71,7 @@ description: "Prototype must map cleanly into acso-child + Elementor — content
 ## Деплой прототипу
 
 - Після фідбеку — **лише локально** в `prototype/`.
-- **`./scripts/deploy-staging-ui.sh`** — тільки на явне **deploy** (не після кожної правки).
+- **`./scripts/deploy-staging-ui.sh`** / skill **`/deploy-local`** — тільки на явне локальне deploy (не після кожної правки). CI: **`/deploy-git`**.
 - Скрипт **завжди wipe** `…/ui/` перед tar (і `--delete` якщо є rsync) — щоб не лишались застарілі CSS/JS/HTML з попередніх заливок. Після деплою — hard refresh у браузері.
 
 ## Бренд (коротко)

@@ -20,7 +20,7 @@
 | Прототип | `prototype/index.html`, `prototype/style.css` |
 | Секрети | `secrets/acso.env` — **не комітити, не логувати** |
 | Staging | `https://staging.samoorg.com.ua/` (`STAGING_*` у env) |
-| Деплой UI | skill `/deploy` → `scripts/deploy-staging-ui.sh`; CI на `main` |
+| Деплой UI | `/deploy-local` (SSH з машини) · `/deploy-git` (PR → `main` → Actions) |
 | CI/CD + semver | `scripts/CI-CD.md`, `prototype/VERSION` |
 | GitHub MCP | `scripts/GITHUB-MCP.md` |
 

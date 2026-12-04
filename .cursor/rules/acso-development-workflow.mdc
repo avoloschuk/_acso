@@ -47,11 +47,12 @@ feature/* → commit → PR → merge to main → Action deploys prototype/ → 
 ```
 
 - Workflow: `.github/workflows/deploy-staging-ui.yml` (every **push to `main`**, incl. PR merge).
-- Script: `scripts/deploy-staging-ui.sh` (same as local `/deploy`).
+- Script: `scripts/deploy-staging-ui.sh` (same binary as `/deploy-local`; trigger differs).
+- Skills: `/deploy-git` (CI path) · `/deploy-local` (SSH from laptop).
 - Docs + secret setup: `scripts/CI-CD.md`, helper `scripts/gh-set-deploy-secrets.sh`.
 - Repo secrets: `SSH_HOST`, `SSH_USER`, `SSH_PRIVATE_KEY` (key **body**), `STAGING_DOCROOT`, `STAGING_WP_URL` (+ optional `SSH_PORT`).
 - **No production deploy** from CI until cutover is explicitly planned.
-- Gitignored content imgs: CI **preserves** server copies; refresh media with local `/deploy`.
+- Gitignored content imgs: CI **preserves** server copies; refresh media with `/deploy-local`.
 
 ## Local machine
 
