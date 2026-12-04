@@ -53,4 +53,4 @@ Fine-grained or classic PAT with at least: repo, pull requests, Actions read/wri
 ## Related
 
 - Staging deploy CI: `scripts/CI-CD.md`
-- Local deploy slash: `/deploy`
+- Local deploy slash: `/deploy-local` · git/CI: `/deploy-git`

@@ -24,7 +24,8 @@ feedback / задача
 | 5 | CI | bump `prototype/VERSION` + tag `vX.Y.Z` (если feat/fix/…) |
 | 6 | CI | `scripts/deploy-staging-ui.sh` → staging `/ui/` |
 
-Local slash **`/deploy`** = тот же скрипт сразу (без мержа; ещё и content-картинки с диска).
+Local slash **`/deploy-local`** = тот же скрипт сразу (без мержа; ещё и content-картинки с диска).  
+Gitflow slash **`/deploy-git`** = PR → squash `main` → этот Action.
 
 ## Версии (semver)
 
@@ -67,7 +68,7 @@ One-shot from a machine with `gh` logged in (`workflow` + `repo` scopes):
 
 ## Content images (gitignored)
 
-`prototype/img/{team,board,directions,news}/` are **not** in Git. CI preserves them on the server; it does not upload new ones. To refresh mock media → local `/deploy` (or `./scripts/deploy-staging-ui.sh`).
+`prototype/img/{team,board,directions,news}/` are **not** in Git. CI preserves them on the server; it does not upload new ones. To refresh mock media → `/deploy-local` (or `./scripts/deploy-staging-ui.sh`).
 
 ## Actions URL
 

@@ -24,7 +24,7 @@
 | Прототип головної | `prototype/index.html`, `prototype/style.css` |
 | Секрети (локально) | `secrets/acso.env` — **не комітити, не логувати** |
 | Staging (writes OK) | `STAGING_*` у `secrets/acso.env`, URL `https://staging.samoorg.com.ua/` |
-| Деплой статичного UI | `/deploy` → `scripts/deploy-staging-ui.sh`; **CI:** merge/`push` **main** → Actions (див. `scripts/CI-CD.md`) |
+| Деплой статичного UI | `/deploy-local` → `scripts/deploy-staging-ui.sh`; `/deploy-git` → PR → `main` → Actions (див. `scripts/CI-CD.md`) |
 | CI/CD + semver | `scripts/CI-CD.md`, `prototype/VERSION` |
 | QA staging↔local | `qa-automation/` (Playwright; artifacts не в Git) |
 | Контент-медіа | На диску (`prototype/img/{team,…}/`), **не в Git** |
