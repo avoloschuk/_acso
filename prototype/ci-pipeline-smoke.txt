@@ -1,0 +1,7 @@
+ACSO CI pipeline smoke test
+===========================
+Created to verify: feature branch → PR → merge main → GitHub Actions → staging /ui/
+
+timestamp: 2026-12-04T04:38:00+01:00
+branch: feature/Feedback2
+expected_url: https://staging.samoorg.com.ua/ui/ci-pipeline-smoke.txt
