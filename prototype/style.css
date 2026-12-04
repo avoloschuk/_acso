@@ -3802,15 +3802,15 @@ mark {
   background-position: center, right center;
 }
 
-/* Home hero — one fixed plaque height for титулка AND news mosaic (no jump) */
+/* Home hero — taller plaque; mosaic full-bleed; zero copy inset in .container */
 .page-head--image.page-head--home {
-  --home-hero-scale: 1.45; /* sized for mosaic grid + controls */
+  --home-hero-scale: 1.8; /* трохи нижча плашка → вужча смуга під mosaic */
   display: flex;
   flex-direction: column;
   align-items: stretch;
   box-sizing: border-box;
   min-height: calc(18.9rem * var(--home-hero-scale));
-  padding: 0 0 0.85rem;
+  padding: 0;
   background-color: #050c1e;
   background-image:
     linear-gradient(115deg, rgba(18, 22, 42, 0.92) 0%, rgba(18, 22, 42, 0.55) 45%, rgba(18, 22, 42, 0.35) 100%),
@@ -3820,39 +3820,55 @@ mark {
   background-position: center, 70% center;
 }
 
-.page-head--home .container,
-.page-head.page-head--image.page-head--home > .container {
+.page-head.page-head--image.page-head--home > .home-hero__body {
   width: 100%;
-  padding-top: 0; /* mosaic/zero set their own top inset */
+  max-width: none;
+  margin: 0;
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 0;
 }
 
 .page-head.page-head--home .home-hero__zero .page-head__org {
-  margin: 0 0 0.65rem;
+  margin: 0.35rem 0 0.72rem; /* трохи нижче + ближче до заголовка */
   font-family: var(--font-base);
-  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-size: clamp(1.35rem, 2.55vw, 1.72rem); /* +~2 кгл */
   font-weight: 500;
-  line-height: 1.3;
+  line-height: 1.57;
   letter-spacing: -0.01em;
   color: #e95029; /* brand orange — not inherited white from .page-head */
 }
 
 .page-head--home .page-head__title {
-  max-width: 44rem;
-  margin-bottom: 0;
+  max-width: 52rem;
+  margin: 0 0 1.33rem; /* +15% */
   padding-bottom: 0;
   border-bottom: 0;
   font-family: var(--font-base);
-  font-size: clamp(1.62rem, 3.6vw, var(--text-page-title));
+  font-size: clamp(2rem, 4.4vw, 2.95rem);
   font-weight: 500;
-  line-height: 1.2;
+  line-height: 1.39; /* +15% між рядками заголовка */
   letter-spacing: -0.02em;
   color: #fff;
 }
 
+.page-head--home .page-head__lead {
+  max-width: 48rem; /* щоб «через» не з’їжджало на наступний рядок */
+  margin: 0;
+  font-size: clamp(1rem, 1.55vw, 1.2rem);
+  line-height: 1.75; /* +15% між усіма рядками lead */
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.page-head--home .page-head__lead-keep {
+  white-space: nowrap; /* «…громад через» завжди одним рядком */
+}
+
+/* Title uses explicit <br> from index — do not force nowrap */
 @media (min-width: 992px) {
   .page-head--home .page-head__title {
-    max-width: none;
-    white-space: nowrap;
+    max-width: 48rem;
+    white-space: normal;
   }
 }
 
@@ -3867,27 +3883,28 @@ mark {
   .page-head--image.page-head--home {
     height: calc(18.9rem * var(--home-hero-scale));
     min-height: calc(18.9rem * var(--home-hero-scale));
-    padding: 0 0 0.65rem;
   }
 
   .page-head--home .page-head__title {
-    line-height: 1.08;
+    line-height: 1.39;
   }
 
   .page-head--home .page-head__lead {
-    line-height: 1.4;
+    line-height: 1.75;
   }
 }
 
-/* Home hero: zero copy + mosaic share the blue plaque; slider low on plaque */
+/* Home hero: text top; control centered in free space under content (not stuck to bottom) */
 .home-hero__body {
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
   width: 100%;
   min-height: 0;
+  height: 100%;
   position: relative;
-  padding-bottom: 3rem; /* місце під слайдер над нижнім краєм плашки */
+  padding-bottom: 0.5rem;
+  box-sizing: border-box;
 }
 
 .home-hero__zero {
@@ -3895,9 +3912,11 @@ mark {
   flex-direction: column;
   justify-content: flex-start;
   align-items: flex-start;
-  flex: 0 0 auto; /* top-pinned — do not vertically center in plaque */
+  flex: 0 0 auto; /* не розтягувати — місце під контрол лишається внизу */
   min-width: 0;
-  padding-top: 0.85rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.35rem;
+  box-sizing: border-box;
 }
 
 /* display:flex above must not override the hidden attribute */
@@ -3908,13 +3927,12 @@ mark {
 
 .home-hero__mosaic {
   display: none;
-  flex: 1 1 auto;
+  flex: 0 0 auto;
   min-width: 0;
-  min-height: 0;
-  /* hairline blue strip — half of former 0.35rem tile gap */
+  width: 100%;
+  /* hairline blue strip between tiles */
   --home-mosaic-gap: 0.175rem;
-  padding-top: var(--home-mosaic-gap);
-  padding-bottom: var(--home-mosaic-gap);
+  padding: var(--home-mosaic-gap) 0;
   box-sizing: border-box;
 }
 
@@ -3933,16 +3951,30 @@ mark {
 }
 
 .home-hero__controls {
-  position: absolute;
-  left: 1.5rem;
-  right: 1.5rem;
-  bottom: 0.55rem; /* symmetric gap: mosaic↔control ≈ control↔plaque edge */
+  position: static;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
+  flex: 0 0 auto;
+  width: 100%;
+  margin-top: auto;
+  margin-bottom: 0.55rem; /* zero: біля низу плашки */
+  padding: 0.25rem 1.5rem 0;
   z-index: 6;
   pointer-events: none;
+  box-sizing: border-box;
+}
+
+/* Після 5 новин: у вузькій синій смузі — контрол рівно посередині (не нижче) */
+.home-hero.is-live .home-hero__body {
+  padding-bottom: 0.3rem;
+}
+
+.home-hero.is-live .home-hero__controls {
+  margin-top: auto;
+  margin-bottom: auto;
+  padding: 0.15rem 1.5rem;
 }
 
 .home-hero__controls .hero-slider__arrow,
@@ -3964,24 +3996,29 @@ mark {
 }
 
 .news-mosaic--hero .news-mosaic__grid {
-  --news-mosaic-row: 10.5rem;
+  --news-mosaic-row: 13.25rem;
+  width: 100%;
   gap: var(--home-mosaic-gap, 0.175rem);
   height: calc(var(--news-mosaic-row) * 2 + var(--home-mosaic-gap, 0.175rem));
   min-height: calc(var(--news-mosaic-row) * 2 + var(--home-mosaic-gap, 0.175rem));
   max-height: calc(var(--news-mosaic-row) * 2 + var(--home-mosaic-gap, 0.175rem));
 }
 
-@media (min-width: 992px) {
-  .home-hero__body {
-    padding-bottom: 3.15rem;
-  }
+.news-mosaic--hero .news-mosaic__title {
+  font-size: clamp(0.82rem, 1.05vw, 0.95rem);
+}
 
-  .home-hero__controls {
-    bottom: 0.4rem; /* +~3px — equalize mosaic↔control vs control↔edge */
+.news-mosaic--hero .news-mosaic__cell--feat .news-mosaic__title {
+  font-size: clamp(0.95rem, 1.45vw, 1.2rem);
+}
+
+@media (min-width: 992px) {
+  .home-hero__zero {
+    padding-top: 0.95rem;
   }
 
   .news-mosaic--hero .news-mosaic__grid {
-    --news-mosaic-row: 11.25rem;
+    --news-mosaic-row: 14.5rem;
   }
 }
 
@@ -4001,8 +4038,16 @@ mark {
     background-position: center, 70% center;
   }
 
+  .page-head--home .page-head__title {
+    white-space: normal;
+  }
+
+  .page-head--home .page-head__lead-keep {
+    white-space: normal; /* на вузьких екранах дозволити перенос */
+  }
+
   .news-mosaic--hero .news-mosaic__grid {
-    --news-mosaic-row: 8.25rem;
+    --news-mosaic-row: 9.5rem;
   }
 }
 

@@ -25,7 +25,7 @@
       featured: true,
     },
     {
-      title: 'Реінтеграція має починатися з людей: Ірина Іванова виступила на Donbas Media Forum',
+      title: 'Реінтеграція має починатися з людей: Ірина Іванова\nвиступила на Donbas Media Forum',
       date: '22 жовтня, 2026',
       href: 'news-single.html',
       img: 'img/news/news-03.jpg',
@@ -104,7 +104,7 @@
       '<a class="news-mosaic__tile" href="' + escapeHtml(item.href) + '">' +
       '<span class="news-mosaic__media">' + media + '</span>' +
       '<span class="news-mosaic__body">' + tags +
-      '<span class="news-mosaic__title">' + escapeHtml(item.title) + '</span>' +
+      '<span class="news-mosaic__title">' + escapeHtml(item.title).replace(/\n/g, '<br>') + '</span>' +
       '<time class="news-mosaic__date" datetime="">' + escapeHtml(item.date) + '</time>' +
       '</span></a>'
     );
