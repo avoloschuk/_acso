@@ -1,7 +1,8 @@
 ---
-description: ACSO dev workflow — Git, deploy, hosting split, cutover, WP tooling
+description: "ACSO dev workflow — Git, deploy, hosting split, cutover, WP tooling"
 alwaysApply: true
 ---
+
 
 # Development workflow (ACSO)
 

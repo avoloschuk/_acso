@@ -3,6 +3,7 @@ description: "CRITICAL: Production samoorg is READ-ONLY — never deploy or muta
 alwaysApply: true
 ---
 
+
 # PRODUCTION — READ ONLY (highest priority)
 
 **Production:** `samoorg.com.ua` and its current hosting path, database, wp-admin, files, DNS pointing at live site.
@@ -22,7 +23,7 @@ alwaysApply: true
 - HTTP GET / HEAD, public crawl, inventory, screenshots for analysis.
 - Download backups/exports **to local/staging** (copy **from** prod, never overwrite prod).
 - Reading wp-admin only if user explicitly asks for inspection — **no save/submit** that mutates prod.
-- **cPanel MCP (`cpanel-acso`):** on production scope — **read-only UAPI only** (list/get/read). No create/save/delete/set/install on prod paths, prod DB, prod DNS. See `acso-cpanel-mcp-readonly-prod.mdc`.
+- **cPanel MCP (`cpanel-acso`):** on production scope — **read-only UAPI only** (list/get/read). No create/save/delete/set/install on prod paths, prod DB, prod DNS. See `acso-cpanel-mcp-readonly-prod.md`.
 
 ## STAGING only for writes
 

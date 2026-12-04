@@ -1,29 +1,37 @@
 # Antigravity — конфіг проєкту ACSO
 
-Ця папка — **еквівалент** `.cursor/rules/` для [Google Antigravity](https://antigravity.google/docs/ide/rules/) (IDE / CLI / App).
+Канонічна папка правил і skills для **усіх** агентів у цьому репо. Cursor і Claude Code отримують копії через `scripts/sync-agent-parity.sh`.
 
-| Cursor | Antigravity |
-|--------|-------------|
-| `.cursor/rules/*.mdc` | `.agents/rules/*.md` (+ YAML `trigger`) |
+| Cursor | Antigravity | Claude Code |
+|--------|-------------|-------------|
+| `.cursor/rules/*.mdc` | `.agents/rules/*.md` (+ YAML `trigger`) | `.claude/rules/*.md` + `CLAUDE.md` |
+| `.cursor/skills/` | `.agents/skills/` | `.claude/skills/` |
+| `.cursor/mcp.json` | `.agents/mcp_config.json` | `.mcp.json` |
+| — | `AGENTS.md` | `CLAUDE.md` |
 
-Key rules: `00-prod-readonly…`, `acso-development-workflow` (Git, SSH deploy, cutover).
-| (немає в репо) | `AGENTS.md` у корені workspace |
-| MCP у налаштуваннях Cursor | `.cursor/mcp.json` + `.agents/mcp_config.json` |
-| Skills у `~/.cursor/skills` | `.agents/skills/` (за потреби) |
+Key rules: `00-prod-readonly…`, `acso-development-workflow`, `show-shell-commands`.
 
 ## Синхронізація
 
-При зміні політик оновлюй **обидва** набори правил або тримай `.agents/rules/` джерелом правди для Antigravity.
+1. Редагуй **спочатку** `.agents/rules/` і `.agents/skills/`.
+2. Запусти:
+
+```bash
+./scripts/sync-agent-parity.sh
+```
+
+3. Закоміть усі три дерева разом.
 
 ## Секрети
 
-Як і для Cursor: лише `secrets/acso.env`, не в MCP env без крайньої потреби.
+Лише `secrets/acso.env`, не в MCP env без крайньої потреби.
 
-## cPanel MCP
+## MCP
 
-Сервер **`cpanel-acso`**: `bash ./scripts/mcp-cpanel-wrapper.sh` → читає `CPANEL_URL`, `CPANEL_USER`, `CPANEL_API_TOKEN`. Інструкція: `scripts/MCP-CPANEL.md`.
+- **GitHub** (увімкнено в репо): `scripts/mcp-github-wrapper.sh` — див. `scripts/GITHUB-MCP.md`.
+- **cPanel** (опційно): приклад у `mcp_config.example.json` — див. `scripts/MCP-CPANEL.md`.
 
-## Документація Antigravity
+## Документація
 
-- Rules: https://antigravity.google/docs/ide/rules/
-- MCP: https://antigravity.google/docs/mcp/
+- Antigravity rules: https://antigravity.google/docs/ide/rules/
+- Claude Code: https://code.claude.com/docs/en/claude-directory

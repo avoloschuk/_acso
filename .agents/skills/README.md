@@ -1,13 +1,10 @@
-# Workspace skills (Antigravity)
+# Workspace skills
 
-Optional slash-command skills for this repo live here: `.agents/skills/<skill-name>/SKILL.md`
+Канон: `.agents/skills/<name>/SKILL.md`  
+Копії: `.cursor/skills/` і `.claude/skills/` (`./scripts/sync-agent-parity.sh`).
 
-Antigravity docs: https://antigravity.google/docs/
+| Slash | What |
+|-------|------|
+| `/deploy` | staging `/ui/` — local script або gitflow CI |
 
-Committed skills:
-
-| Slash | Path | What |
-|-------|------|------|
-| `/deploy` | `.agents/skills/deploy/` (+ `.cursor/skills/deploy/`) | `scripts/deploy-staging-ui.sh` → staging `/ui/` |
-
-Cursor-specific skills in `~/.cursor/skills-cursor/` are **not** auto-shared — port manually if needed.
+Cursor-only skills у `~/.cursor/skills-cursor/` сюди не копіюються.

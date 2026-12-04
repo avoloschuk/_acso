@@ -28,3 +28,8 @@ _qa/
 
 # Local portable git/gh binaries (no Homebrew / no Xcode CLT)
 tools/
+
+# Claude Code personal overlays (project settings stay shared)
+.claude/settings.local.json
+CLAUDE.local.md
+

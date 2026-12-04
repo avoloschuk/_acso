@@ -1,6 +1,20 @@
-# ACSO (ВГО АСН) — workspace для Antigravity
+# ACSO (ВГО АСН) — workspace для агентів
 
 Міграція **samoorg.com.ua** → новий WordPress (бренд ACSO, Elementor free, child theme). **Production лише read-only** до cutover.
+
+Один проєкт — три IDE з **однаковими** правилами / skills / GitHub MCP:
+
+| IDE | Rules | Skills | MCP |
+|-----|-------|--------|-----|
+| **Cursor** | `.cursor/rules/*.mdc` | `.cursor/skills/` | `.cursor/mcp.json` |
+| **Antigravity** | `.agents/rules/*.md` (+ цей `AGENTS.md`) | `.agents/skills/` | `.agents/mcp_config.json` |
+| **Claude Code** | `.claude/rules/*.md` + `CLAUDE.md` | `.claude/skills/` | `.mcp.json` |
+
+**Канон текстів:** `.agents/rules/` і `.agents/skills/`. Після правок:
+
+```bash
+./scripts/sync-agent-parity.sh
+```
 
 ## Швидкі посилання
 
@@ -10,23 +24,23 @@
 | Прототип головної | `prototype/index.html`, `prototype/style.css` |
 | Секрети (локально) | `secrets/acso.env` — **не комітити, не логувати** |
 | Staging (writes OK) | `STAGING_*` у `secrets/acso.env`, URL `https://staging.samoorg.com.ua/` |
-| Деплой статичного UI | `/deploy` → `scripts/deploy-staging-ui.sh`; **CI:** merge/`push` **main** → Actions (см. `scripts/CI-CD.md`) |
-| CI/CD | `scripts/CI-CD.md` · workflow `deploy-staging-ui.yml` · secrets via `scripts/gh-set-deploy-secrets.sh` |
+| Деплой статичного UI | `/deploy` → `scripts/deploy-staging-ui.sh`; **CI:** merge/`push` **main** → Actions (див. `scripts/CI-CD.md`) |
+| CI/CD + semver | `scripts/CI-CD.md`, `prototype/VERSION` |
 | QA staging↔local | `qa-automation/` (Playwright; artifacts не в Git) |
-| Контент-медіа | На диску (`prototype/img/{team,…}/`), **не в Git**; у Git лише код під майбутній WP |
+| Контент-медіа | На диску (`prototype/img/{team,…}/`), **не в Git** |
 
 ## Правила агента
 
-Детальні обмеження — у **`.agents/rules/`** (паралель до `.cursor/rules/` для Cursor).
+Найвищий пріоритет: `00-prod-readonly-never-deploy` (у відповідній папці rules).
 
-Найвищий пріоритет: `@.agents/rules/00-prod-readonly-never-deploy.md`
+Workflow (Git, deploy, cutover): `acso-development-workflow`.
 
-Workflow (Git, deploy, cutover): `.agents/rules/acso-development-workflow.md`
+Показ команд у чаті: `show-shell-commands`.
 
 ## MCP
 
-- **GitHub:** сервер `github` у `.cursor/mcp.json` / `.agents/mcp_config.json` → `scripts/mcp-github-wrapper.sh` (+ `tools/bin/github-mcp-server`). Токен: `gh auth` або `GITHUB_PERSONAL_ACCESS_TOKEN` у `secrets/acso.env`. Див. `scripts/GITHUB-MCP.md`.
-- **cPanel:** опційно `cpanel-acso` (на shared Hostpro часто `apitokens` off). Див. `scripts/MCP-CPANEL.md`.
+- **GitHub:** сервер `github` → `scripts/mcp-github-wrapper.sh` (+ `tools/bin/github-mcp-server`). Токен: `gh auth` або `GITHUB_PERSONAL_ACCESS_TOKEN` у `secrets/acso.env`. Див. `scripts/GITHUB-MCP.md`.
+- **cPanel:** опційно в `.agents/mcp_config.example.json` (`cpanel-acso`). На shared Hostpro часто `apitokens` off. Див. `scripts/MCP-CPANEL.md`.
 - CLI: `tools/bin/{git,gh}` — у PATH (fish/zsh).
 
 ## Мова
