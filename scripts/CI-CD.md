@@ -20,11 +20,25 @@ feedback / задача
 | 1 | Dev | Branch `feature/…` from up-to-date `main` |
 | 2 | Dev | Commit + push branch |
 | 3 | Dev | Open PR → `main` |
-| 4 | Review | Merge PR (squash or merge — любой push в `main`) |
-| 5 | CI | `.github/workflows/deploy-staging-ui.yml` |
+| 4 | Review | **Squash and merge** в `main` (заголовок PR = conventional commit) |
+| 5 | CI | bump `prototype/VERSION` + tag `vX.Y.Z` (если feat/fix/…) |
 | 6 | CI | `scripts/deploy-staging-ui.sh` → staging `/ui/` |
 
 Local slash **`/deploy`** = тот же скрипт сразу (без мержа; ещё и content-картинки с диска).
+
+## Версии (semver)
+
+Источник правды: **`prototype/VERSION`** (сейчас `0.2.0`). CI сам пишет файл и ставит git-tag.
+
+| Squash title PR | Bump |
+|-----------------|------|
+| `feat: …` | minor |
+| `fix:` / `perf:` | patch |
+| `feat!:` / `fix!:` / `BREAKING CHANGE` | major |
+| `chore:` / `docs:` / `ci:` / `test:` / `style:` | без бампа (деплой всё равно) |
+
+Скрипт: `scripts/bump-version.sh` · шаблон PR: `.github/PULL_REQUEST_TEMPLATE.md`  
+Рекомендация в GitHub repo **Settings → General → Pull Requests**: включить Squash merge, остальное по вкусу.
 
 ## Production
 

@@ -1,4 +1,4 @@
-# Merge / push to main → deploy prototype/ to staging /ui/ (never production).
+# Merge / push to main → bump semver (if needed) → deploy prototype/ to staging /ui/
 name: Deploy staging UI
 
 on:
@@ -10,16 +10,49 @@ concurrency:
   group: deploy-staging-ui
   cancel-in-progress: true
 
+# Skip re-entry from chore(release) bump commits
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  deploy:
+  version-and-deploy:
+    # Avoid loop when bot pushes chore(release) bump commit
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      !contains(github.event.head_commit.message, 'chore(release):')
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Bump prototype/VERSION from conventional commits
+        id: bump
+        run: |
+          set -euo pipefail
+          chmod +x scripts/bump-version.sh
+          OUT="$(./scripts/bump-version.sh --json)"
+          echo "bump_json=$OUT"
+          echo "changed=$(echo "$OUT" | jq -r .changed)" >> "$GITHUB_OUTPUT"
+          echo "new=$(echo "$OUT" | jq -r .new)" >> "$GITHUB_OUTPUT"
+          echo "bump=$(echo "$OUT" | jq -r .bump)" >> "$GITHUB_OUTPUT"
+          ./scripts/bump-version.sh --write
+
+      - name: Commit VERSION + tag
+        if: steps.bump.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          NEW="${{ steps.bump.outputs.new }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prototype/VERSION
+          git commit -m "chore(release): v${NEW}"
+          git tag "v${NEW}"
+          git push origin HEAD:main
+          git push origin "v${NEW}"
 
       - name: Deploy prototype → staging /ui
         env:
@@ -37,5 +70,6 @@ jobs:
           : "${STAGING_DOCROOT:?missing secret STAGING_DOCROOT}"
           : "${STAGING_WP_URL:?missing secret STAGING_WP_URL}"
           export SSH_PORT="${SSH_PORT:-22}"
+          echo "Deploying VERSION=$(tr -d '[:space:]' < prototype/VERSION)"
           chmod +x scripts/deploy-staging-ui.sh
           ./scripts/deploy-staging-ui.sh
