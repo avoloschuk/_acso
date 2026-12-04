@@ -25,17 +25,20 @@ gh auth refresh -h github.com -s repo,workflow,read:org
 gh auth setup-git
 ```
 
-## MCP in Cursor / Antigravity
+## MCP in Cursor / Antigravity / Claude Code
 
 Project configs (committed, **no token inside**):
 
-- `.cursor/mcp.json` → server `github`
-- `.agents/mcp_config.json` → same
+- `.cursor/mcp.json` → server `github` (Cursor)
+- `.agents/mcp_config.json` → same (Antigravity)
+- `.mcp.json` → same (Claude Code, project scope)
 
 Wrapper: `scripts/mcp-github-wrapper.sh`  
 → reads `GITHUB_PERSONAL_ACCESS_TOKEN` from `secrets/acso.env`, or falls back to `gh auth token`.
 
-After changing MCP config: **reload MCP / restart Cursor**.
+Keep the three files aligned via `./scripts/sync-agent-parity.sh`.
+
+After changing MCP config: reload MCP / restart the IDE. Claude Code may ask to **approve** project `.mcp.json` once.
 
 ## Token in secrets (optional but good for CI-like MCP)
 

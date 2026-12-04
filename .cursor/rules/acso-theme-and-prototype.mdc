@@ -1,8 +1,7 @@
 ---
-trigger: glob
-globs: "prototype/**/*, wp-content/themes/**/*, prototype/js/**/*"
 description: "Prototype must map cleanly into acso-child + Elementor — content in WP, chrome in theme"
 ---
+
 
 # Прототип → WordPress (обов’язково при дизайні)
 
