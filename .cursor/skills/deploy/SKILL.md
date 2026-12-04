@@ -1,44 +1,51 @@
 ---
 name: deploy
 description: >-
-  Deploy ACSO static prototype/ to staging …/ui/ via SSH
-  (scripts/deploy-staging-ui.sh). Never production. Use when the user
-  invokes /deploy, says «деплой», «deploy staging», or asks to upload
-  the prototype to staging.samoorg.com.ua/ui/.
+  Deploy ACSO static prototype/ to staging …/ui/ via SSH or via gitflow CI.
+  Use for /deploy, «деплой», pipeline test, or merge-to-main deploy.
 disable-model-invocation: true
 ---
 
 # Deploy staging UI
 
-## Do this
+## Gitflow pipeline (default for features)
 
-1. Confirm target is **staging only** — never `public_html` / prod.
-2. From repo root run:
+```
+feedback → branch feature/… → commit/push → PR → merge main → Actions deploy → /ui/
+```
+
+1. From updated `main`: `git checkout -b feature/…`
+2. Change `prototype/` (and scripts if needed)
+3. Commit + `git push -u origin HEAD`
+4. `gh pr create --base main` (or open PR in UI)
+5. Merge PR → **push to `main`** triggers `.github/workflows/deploy-staging-ui.yml`
+6. Check Action: https://github.com/avoloschuk/_acso/actions/workflows/deploy-staging-ui.yml
+7. Verify: https://staging.samoorg.com.ua/ui/ (+ any test marker file)
+
+Show every shell command and its result snippet in chat (see rule `show-shell-commands`).
+
+## Local `/deploy` (adhoc, no merge)
 
 ```bash
 ./scripts/deploy-staging-ui.sh
 ```
 
-3. Script loads `secrets/acso.env` (SSH + `STAGING_*`). Needs network + permission to use local secrets/SSH key.
-4. On success, report the URL printed by the script (normally `https://staging.samoorg.com.ua/ui/`).
-5. If HTTP 403 after deploy: dirs must be `755`, files `644` — the script already `chmod`s; re-run or fix over SSH if an old deploy left bad modes.
+- Staging **only** — never `public_html` / prod
+- Loads `secrets/acso.env`; needs network + SSH key permission
+- Syncs gitignored content imgs when present on disk
+- Script `chmod` 755/644 after upload (avoids Hostpro 403)
+- Report URL: `https://staging.samoorg.com.ua/ui/`
 
-## CI vs local
+## CI secrets (one-time)
 
-- **Local `/deploy`:** now; also syncs gitignored content imgs from disk.
-- **CI:** merge to `main` → `.github/workflows/deploy-staging-ui.yml` → same script; see `scripts/CI-CD.md`.
+```bash
+./scripts/gh-set-deploy-secrets.sh
+```
+
+Needs `gh` with `repo` + `workflow`. Docs: `scripts/CI-CD.md`.
 
 ## Rules
 
-- **Prod is read-only** — refuse any deploy to production docroot/DNS.
-- Do not echo secrets, private keys, or passwords.
-- Preserve gitignored content on server: `img/team|board|directions|news`, `content/` (script handles this).
-- Local content dirs under `prototype/` are synced when present on disk.
-
-## SSH smoke (optional)
-
-```bash
-ssh -i secrets/ssh/acso_deploy_ed25519 -p 22 samoorg@plskm36.hostsila.org 'echo OK'
-```
-
-(Key path / host come from `secrets/acso.env` if different.)
+- **Prod read-only** until cutover
+- Never echo secrets / private keys / passwords
+- Preserve server content dirs: `img/team|board|directions|news`, `content/`
