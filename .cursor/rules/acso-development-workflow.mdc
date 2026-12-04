@@ -14,13 +14,18 @@ alwaysApply: true
 
 ## Git — source of truth (local repo)
 
+**Code only — must stay WP-ready** (classes / `data-*` / enqueueable JS; content not baked into theme files).
+
 **Commit:**
 
-- `wp-content/themes/acso-child/` (when it exists in repo)
-- `prototype/`
+- `prototype/` **code**: HTML, CSS, JS, fonts, brand logos, `data/*.json` schema/mocks
 - `_docs/`, `scripts/`, `.cursor/rules/`, `.agents/rules/`
+- `wp-content/themes/acso-child/` — only when WP theme stage starts (currently **gitignored**, local scaffold)
 
-**Do not commit:** `secrets/acso.env`, `wp-config.php`, WP core, `uploads/`, server vendor, `_backups/`.
+**Do not commit (content / secrets stay on disk):**
+
+- `prototype/img/{team,board,directions,news}/`, `prototype/content/` — mock media; deploy copies them to staging `/ui/`, Git does not own them
+- `secrets/acso.env`, `wp-config.php`, WP core, `uploads/`, server vendor, `_backups/`
 
 **Do not** use server as primary Git for application code; deploy **from repo → staging**, not edit-only-on-server.
 
@@ -28,7 +33,7 @@ alwaysApply: true
 
 | Artifact | Target | Tool |
 |----------|--------|------|
-| Static **prototype** | `…/ui/` on staging docroot (never prod) | `scripts/deploy-staging-ui.sh` (tar/rsync over SSH) |
+| Static **prototype** (code + on-disk content imgs) | `…/ui/` on staging docroot (never prod) | `scripts/deploy-staging-ui.sh` — **wipe `/ui` then** tar/rsync |
 | **acso-child** theme | `wp-content/themes/acso-child/` on **new/staging** WP | SSH rsync/tar when theme exists |
 | WP core, plugins, DB | Installed on server (WP admin / Toolkit / host); **not** in Git |
 

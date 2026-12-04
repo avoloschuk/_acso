@@ -25,3 +25,6 @@ wp-content/themes/acso-child/
 
 # Legacy path; suite lives in qa-automation/ (artifacts/node_modules ignored there)
 _qa/
+
+# Local portable git/gh binaries (no Homebrew / no Xcode CLT)
+tools/

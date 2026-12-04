@@ -3802,9 +3802,9 @@ mark {
   background-position: center, right center;
 }
 
-/* Home hero — +30% over legacy 18.9rem block (rubber min-height) */
+/* Home hero — one fixed plaque height for титулка AND news mosaic (no jump) */
 .page-head--image.page-head--home {
-  --home-hero-scale: 1.3;
+  --home-hero-scale: 1.45; /* sized for mosaic grid + controls */
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -3820,8 +3820,20 @@ mark {
   background-position: center, 70% center;
 }
 
-.page-head--home .container {
+.page-head--home .container,
+.page-head.page-head--image.page-head--home > .container {
   width: 100%;
+  padding-top: 0; /* mosaic/zero set their own top inset */
+}
+
+.page-head.page-head--home .home-hero__zero .page-head__org {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-base);
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: #e95029; /* brand orange — not inherited white from .page-head */
 }
 
 .page-head--home .page-head__title {
@@ -3879,8 +3891,19 @@ mark {
 }
 
 .home-hero__zero {
-  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  flex: 0 0 auto; /* top-pinned — do not vertically center in plaque */
   min-width: 0;
+  padding-top: 0.85rem;
+}
+
+/* display:flex above must not override the hidden attribute */
+.home-hero__zero[hidden],
+.home-hero.is-live .home-hero__zero {
+  display: none !important;
 }
 
 .home-hero__mosaic {
@@ -3888,7 +3911,11 @@ mark {
   flex: 1 1 auto;
   min-width: 0;
   min-height: 0;
-  padding-bottom: 0.35rem;
+  /* hairline blue strip — half of former 0.35rem tile gap */
+  --home-mosaic-gap: 0.175rem;
+  padding-top: var(--home-mosaic-gap);
+  padding-bottom: var(--home-mosaic-gap);
+  box-sizing: border-box;
 }
 
 .home-hero.is-live .home-hero__mosaic {
@@ -3909,7 +3936,7 @@ mark {
   position: absolute;
   left: 1.5rem;
   right: 1.5rem;
-  bottom: 0.35rem;
+  bottom: 0.55rem; /* symmetric gap: mosaic↔control ≈ control↔plaque edge */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3938,20 +3965,19 @@ mark {
 
 .news-mosaic--hero .news-mosaic__grid {
   --news-mosaic-row: 10.5rem;
+  gap: var(--home-mosaic-gap, 0.175rem);
+  height: calc(var(--news-mosaic-row) * 2 + var(--home-mosaic-gap, 0.175rem));
+  min-height: calc(var(--news-mosaic-row) * 2 + var(--home-mosaic-gap, 0.175rem));
+  max-height: calc(var(--news-mosaic-row) * 2 + var(--home-mosaic-gap, 0.175rem));
 }
 
 @media (min-width: 992px) {
-  .home-hero.is-live {
-    height: calc(18.9rem * var(--home-hero-scale));
-    min-height: calc(18.9rem * var(--home-hero-scale));
-  }
-
   .home-hero__body {
     padding-bottom: 3.15rem;
   }
 
   .home-hero__controls {
-    bottom: 0.2rem;
+    bottom: 0.4rem; /* +~3px — equalize mosaic↔control vs control↔edge */
   }
 
   .news-mosaic--hero .news-mosaic__grid {
@@ -4074,8 +4100,8 @@ main:has(> .page-head--home) .section-header {
 }
 
 .dir-focus__slide.is-active .dir-focus__card {
-  border-color: var(--brand-accent);
-  box-shadow: 0 0 0 1px var(--brand-accent), 0 18px 36px -20px rgba(18, 22, 42, 0.4);
+  border-color: var(--brand-gray);
+  box-shadow: 0 0 0 1px var(--brand-gray), 0 18px 36px -20px rgba(18, 22, 42, 0.4);
   cursor: default;
 }
 

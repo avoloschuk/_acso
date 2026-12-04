@@ -1,0 +1,42 @@
+# Push to main → deploy prototype/ to staging /ui/ (never production).
+name: Deploy staging UI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'prototype/**'
+      - 'scripts/deploy-staging-ui.sh'
+      - '.github/workflows/deploy-staging-ui.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-staging-ui
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy prototype → staging /ui
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          STAGING_DOCROOT: ${{ secrets.STAGING_DOCROOT }}
+          STAGING_WP_URL: ${{ secrets.STAGING_WP_URL }}
+        run: |
+          set -euo pipefail
+          : "${SSH_HOST:?missing secret SSH_HOST}"
+          : "${SSH_USER:?missing secret SSH_USER}"
+          : "${SSH_PRIVATE_KEY:?missing secret SSH_PRIVATE_KEY}"
+          : "${STAGING_DOCROOT:?missing secret STAGING_DOCROOT}"
+          : "${STAGING_WP_URL:?missing secret STAGING_WP_URL}"
+          export SSH_PORT="${SSH_PORT:-22}"
+          chmod +x scripts/deploy-staging-ui.sh
+          ./scripts/deploy-staging-ui.sh

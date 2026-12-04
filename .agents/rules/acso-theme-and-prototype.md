@@ -22,7 +22,15 @@ description: "Prototype must map cleanly into acso-child + Elementor — content
 
 **У WP лише контент:** заголовки, lead, PDF, зображення, пункти меню, координати РЦ. Тема не містить фінальних статей; прототипні рядки — лише placeholders з чіткими CSS-класами під заміну.
 
-**Git vs deploy:** у репозиторій — структура, CSS/JS, тема. Контентні зображення лишаються локально (див. `.gitignore` + `prototype/img/CONTENT.md`) і заливаються на staging разом із `deploy-staging-ui.sh`, але не комітяться.
+## Git: код vs контент (зараз)
+
+| У Git (версіонуємо) | Не в Git (лежить на диску) |
+|---------------------|----------------------------|
+| HTML-структура, CSS, JS, `prototype/data/*.json` (контракт/mock schema) | Бінарні фото: `prototype/img/{team,board,directions,news}/`, `prototype/content/` |
+| Правила, скрипти, `_docs/` | Секрети, uploads, ядро WP |
+| `acso-child` — **коли** повернемо в репо для WP-етапу (зараз gitignored, локальний scaffold) | Контент-медіа взагалі ніколи як «файли теми» |
+
+**Правило:** версіонуємо лише код, і він має бути **готовий до натягування на WordPress** (семантичні класи, `data-*` mount, дані окремо від chrome). Контентні бінарники — локально + на staging через деплой; у WP стануть Media Library / CPT meta, не файлами репозиторію. Див. `.gitignore`, `prototype/img/CONTENT.md`.
 
 ## Як писати прототип «під тему»
 
@@ -65,12 +73,13 @@ description: "Prototype must map cleanly into acso-child + Elementor — content
 
 - Після фідбеку — **лише локально** в `prototype/`.
 - **`./scripts/deploy-staging-ui.sh`** — тільки на явне **deploy** (не після кожної правки).
+- Скрипт **завжди wipe** `…/ui/` перед tar (і `--delete` якщо є rsync) — щоб не лишались застарілі CSS/JS/HTML з попередніх заливок. Після деплою — hard refresh у браузері.
 
 ## Бренд (коротко)
 
 - Accent `#e95029`, dark `#12162a`, gray `#d3d4d8`, light `#e5e3e8`; шрифт **e-Ukraine** у `prototype/fonts/`.
 - Не лишати Inter як prod-font у темі.
 
-## Git
+## Git (коротко)
 
-Комітити `prototype/` і `wp-content/themes/acso-child/`; не комітити секрети / uploads / ядро WP. Elementor JSON — лише якщо свідомо версіонуємо в `elementor-templates/`.
+Комітити код прототипу (`prototype/` без content-img), правила, скрипти. **Не** комітити контентні бінарники, секрети, uploads, ядро WP. Elementor JSON — лише якщо свідомо в `elementor-templates/`.

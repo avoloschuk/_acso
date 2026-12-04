@@ -12,21 +12,23 @@
       title: 'Андрій Крупник про реформу ОСН у колонці для «Інтерфакс-Україна»',
       date: '7 листопада, 2026',
       href: 'news-single.html',
-      img: 'news_1.png',
-      tags: 'Блоги',
+      img: 'img/news/news-01.jpg',
+      tags: 'featured · Блоги',
+      featured: true,
     },
     {
       title: 'Галина Семенець про майбутнє військово-цивільних адміністрацій: нова колонка у блогах LIGA.net',
       date: '3 листопада, 2026',
       href: 'news-single.html',
-      img: 'news_2.png',
-      tags: 'Блоги',
+      img: 'img/news/news-02.jpg',
+      tags: 'featured · Блоги',
+      featured: true,
     },
     {
       title: 'Реінтеграція має починатися з людей: Ірина Іванова виступила на Donbas Media Forum',
       date: '22 жовтня, 2026',
       href: 'news-single.html',
-      img: 'hero_bg.png',
+      img: 'img/news/news-03.jpg',
       tags: 'featured · Блоги · Події',
       featured: true,
     },
@@ -34,28 +36,30 @@
       title: 'У Києві презентували путівник із дистанційної та гібридної участі жителів',
       date: '17 вересня, 2026',
       href: 'news-single.html',
-      img: 'news_1.png',
-      tags: 'Події',
+      img: 'img/news/news-04.jpg',
+      tags: 'featured · Події',
+      featured: true,
     },
     {
       title: 'Від стійкості громад до оновлення законодавства: у Києві відбулася XV Всеукраїнська конференція',
       date: '15 вересня, 2026',
       href: 'news-single.html',
-      img: 'hero_bg.png',
-      tags: 'Події',
+      img: 'img/news/news-05.jpg',
+      tags: 'featured · Події',
+      featured: true,
     },
     {
       title: 'Форум місцевої демократії 2026: головні підсумки',
       date: '20 травня, 2026',
       href: 'news-single.html',
-      img: 'hero_bg.png',
+      img: 'img/news/news-06.jpg',
       tags: 'Події',
     },
     {
       title: 'Стартувала школа громадської участі для органів самоорганізації населення',
       date: '15 травня, 2026',
       href: 'news-single.html',
-      img: 'news_1.png',
+      img: 'img/news/news-01.jpg',
       tags: 'Навчання',
     },
     {
@@ -112,7 +116,10 @@
    * @param {Array} [options.pool]
    * @param {number} [options.autoplayMs=0]  auto step interval; 0 = off
    * @param {number} [options.windowSize=5]
+   * @param {boolean} [options.staticFrame]  one window only — no contour steps
+   * @param {string} [options.hintText]  fixed hint (skip «Крок N · у пулі…»)
    * @param {function} [options.onStep]
+   * @param {function} [options.onReachStart]  left from first frame (e.g. hero zero)
    * @returns {{ step: function, destroy: function, getState: function }|null}
    */
   function mount(root, options) {
@@ -128,6 +135,7 @@
     var windowSize = Math.min(options.windowSize || 5, pool.length);
     if (windowSize < 1) return null;
 
+    var staticFrame = !!options.staticFrame;
     var assignments = { tl: 0, bl: 1, feat: 2, tr: 3, br: 4 };
     Object.keys(assignments).forEach(function (k, i) {
       assignments[k] = Math.min(i, pool.length - 1);
@@ -143,7 +151,7 @@
     var prevBtn = options.prevBtn || controlsRoot.querySelector('[data-mosaic-prev]');
     var nextBtn = options.nextBtn || controlsRoot.querySelector('[data-mosaic-next]');
     var hint = options.hint || controlsRoot.querySelector('[data-mosaic-hint]');
-    var autoplayMs = options.autoplayMs || 0;
+    var autoplayMs = staticFrame ? 0 : (options.autoplayMs || 0);
     var autoplayTimer = null;
     var destroyed = false;
     var keyTarget = options.keyTarget || root;
@@ -157,20 +165,25 @@
         cell.innerHTML = tileHtml(item);
       });
       if (hint) {
-        hint.textContent = 'Крок ' + history.length + ' · у пулі ' + pool.length + ' новин';
+        hint.textContent = options.hintText
+          ? options.hintText
+          : ('Крок ' + history.length + ' · у пулі ' + pool.length + ' новин');
       }
-      /* Якщо є onReachStart — з кроку 1 можна йти вліво (на «нульовий» кадр) */
       if (prevBtn) {
-        prevBtn.disabled = history.length <= 1 && typeof options.onReachStart !== 'function';
+        if (staticFrame) {
+          prevBtn.disabled = typeof options.onReachStart !== 'function';
+        } else {
+          prevBtn.disabled = history.length <= 1 && typeof options.onReachStart !== 'function';
+        }
       }
-      if (nextBtn) nextBtn.disabled = tail >= pool.length;
+      if (nextBtn) nextBtn.disabled = staticFrame || tail >= pool.length;
       if (typeof options.onStep === 'function') {
         options.onStep({ step: history.length, tail: tail, poolSize: pool.length });
       }
     }
 
     function step(dir) {
-      if (destroyed) return false;
+      if (destroyed || staticFrame) return false;
       if (dir > 0) {
         if (tail >= pool.length) return false;
         assignments = advanceContour(assignments, tail);
@@ -188,10 +201,9 @@
 
     function restartAutoplay() {
       if (autoplayTimer) clearInterval(autoplayTimer);
-      if (!autoplayMs || destroyed) return;
+      if (!autoplayMs || destroyed || staticFrame) return;
       autoplayTimer = setInterval(function () {
         if (tail >= pool.length) {
-          /* loop: reset to first news window (не на zero — це робить хост) */
           assignments = { tl: 0, bl: 1, feat: 2, tr: 3, br: 4 };
           tail = windowSize;
           history = [cloneAssign(assignments)];
@@ -203,7 +215,7 @@
     }
 
     function onPrev() {
-      if (history.length <= 1 && typeof options.onReachStart === 'function') {
+      if ((staticFrame || history.length <= 1) && typeof options.onReachStart === 'function') {
         options.onReachStart();
         return;
       }
@@ -211,6 +223,7 @@
       restartAutoplay();
     }
     function onNext() {
+      if (staticFrame) return;
       step(1);
       restartAutoplay();
     }
@@ -239,7 +252,7 @@
         keyTarget.removeEventListener('keydown', onKey);
       },
       getState: function () {
-        return { step: history.length, tail: tail, poolSize: pool.length };
+        return { step: history.length, tail: tail, poolSize: pool.length, staticFrame: staticFrame };
       },
     };
   }
