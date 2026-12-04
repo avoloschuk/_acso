@@ -18,9 +18,12 @@ feedback → branch feature/… → commit/push → PR → merge main → Action
 2. Change `prototype/` (and scripts if needed)
 3. Commit + `git push -u origin HEAD`
 4. `gh pr create --base main` (or open PR in UI)
-5. Merge PR → **push to `main`** triggers `.github/workflows/deploy-staging-ui.yml`
-6. Check Action: https://github.com/avoloschuk/_acso/actions/workflows/deploy-staging-ui.yml
-7. Verify: https://staging.samoorg.com.ua/ui/ (+ any test marker file)
+5. **Squash and merge** PR → `main` with conventional title (`feat:` / `fix:` / `chore:` …)
+6. Action bumps `prototype/VERSION` + tag `vX.Y.Z` (feat/fix/breaking only), then deploys
+7. Check Action: https://github.com/avoloschuk/_acso/actions/workflows/deploy-staging-ui.yml
+8. Verify: https://staging.samoorg.com.ua/ui/ and `…/ui/VERSION`
+
+Semver details: `scripts/CI-CD.md`, helper `scripts/bump-version.sh`.
 
 Show every shell command and its result snippet in chat (see rule `show-shell-commands`).
 
