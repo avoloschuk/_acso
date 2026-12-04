@@ -4,7 +4,7 @@
 
 **phpMyAdmin** — лише перегляд/SQL **усередині** уже існуючих баз. На shared **нову базу + користувача** роблять у **cPanel**:
 
-1. Увійти: `https://skm352.hostsila.org:2083`
+1. Увійти: `https://plskm36.hostsila.org:2083`
 2. **Databases → MySQL® Database Wizard** (або **MySQL® Databases**)
 3. Кроки майстра:
    - **New Database:** напр. `stgwp` → повне ім’я буде **`samoorg_stgwp`**

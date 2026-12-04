@@ -23,7 +23,7 @@
 ```bash
 # на Mac, в каталог бэкапа:
 mkdir -p ~/Backups/acso-prod-$(date +%Y%m%d)
-ssh -i ~/.ssh/hostsila_samoorg samoorg@skm352.hostsila.org \
+ssh -i ~/.ssh/hostsila_samoorg samoorg@plskm36.hostsila.org \
   'mysqldump -u samoorg_new2020 -p"***" --single-transaction --quick samoorg_new2020' \
   | gzip > ~/Backups/acso-prod-$(date +%Y%m%d)/samoorg_new2020.sql.gz
 ```
@@ -47,7 +47,7 @@ RSYNC=/opt/homebrew/opt/rsync/bin/rsync
 $RSYNC -avz --partial --progress --iconv=UTF-8-MAC,UTF-8 \
   -e "ssh -i ~/.ssh/hostsila_samoorg" \
   --exclude 'wp-content/cache/' \
-  samoorg@skm352.hostsila.org:public_html/ "$DEST/"
+  samoorg@plskm36.hostsila.org:public_html/ "$DEST/"
 ```
 
 **Минимум перед сменой PHP:** хотя бы `wp-config.php` + `wp-content/` + dump БД.

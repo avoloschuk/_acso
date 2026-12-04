@@ -1,0 +1,8 @@
+{
+  "workbench.editor.enablePreviewFromCodeNavigation": true,
+  "workbench.editor.enablePreviewFromQuickOpen": true,
+  "git.path": "${workspaceFolder}/tools/bin/git",
+  "terminal.integrated.env.osx": {
+    "PATH": "${workspaceFolder}/tools/bin:${env:PATH}"
+  }
+}

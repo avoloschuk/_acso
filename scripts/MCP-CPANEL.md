@@ -48,7 +48,7 @@ The MCP server itself does not enforce this — the **agent** must.
 ## Shared hosting notes (Hostpro)
 
 - **One PHP version per cPanel user** (all sites on the account). Not per subdomain.
-- **MySQL on skm352** — suitable for modern WordPress; use a **separate database** for staging.
+- **MySQL on plskm36** — suitable for modern WordPress; use a **separate database** for staging.
 
 ## Manual test
 

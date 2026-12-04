@@ -1,18 +1,17 @@
-# Push to main → deploy prototype/ to staging /ui/ (never production).
+# Merge / push to main → deploy prototype/ to staging /ui/ (never production).
 name: Deploy staging UI
 
 on:
   push:
     branches: [main]
-    paths:
-      - 'prototype/**'
-      - 'scripts/deploy-staging-ui.sh'
-      - '.github/workflows/deploy-staging-ui.yml'
   workflow_dispatch:
 
 concurrency:
   group: deploy-staging-ui
   cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
   deploy:

@@ -123,4 +123,8 @@ REMOTE
   done
 fi
 
+# Shared hosting: tar/rsync from mac often lands as 700/600 → Apache 403
+"${SSH_BASE[@]}" "${SSH_USER}@${SSH_HOST}" \
+  "find ${TARGET} -type d -exec chmod 755 {} +; find ${TARGET} -type f -exec chmod 644 {} +"
+
 echo "Open: ${STAGING_URL%/}/ui/"

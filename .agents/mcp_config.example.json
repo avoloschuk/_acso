@@ -1,8 +1,13 @@
 {
   "mcpServers": {
+    "github": {
+      "command": "bash",
+      "args": ["./scripts/mcp-github-wrapper.sh"]
+    },
     "cpanel-acso": {
       "command": "bash",
-      "args": ["./scripts/mcp-cpanel-wrapper.sh"]
+      "args": ["./scripts/mcp-cpanel-wrapper.sh"],
+      "_comment": "Hostpro shared: apitokens often off — leave disabled unless CPANEL_API_TOKEN works"
     }
   }
 }

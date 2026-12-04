@@ -1,0 +1,53 @@
+# Git + gh + GitHub MCP (ACSO)
+
+## CLI (portable, no Homebrew)
+
+Already in `tools/bin/` (on PATH via fish/zsh config):
+
+| Binary | Role |
+|--------|------|
+| `git` | commits, push, branches |
+| `gh` | PRs, Actions, secrets, auth |
+| `github-mcp-server` | official MCP server (stdio) |
+
+```bash
+export PATH="/Users/avolo/Documents/Projects/_acso/tools/bin:$PATH"
+git --version
+gh --version
+gh auth status
+```
+
+Login (need `repo` + `workflow` for Actions + pushing workflow files):
+
+```bash
+gh auth login -h github.com -p https -w
+gh auth refresh -h github.com -s repo,workflow,read:org
+gh auth setup-git
+```
+
+## MCP in Cursor / Antigravity
+
+Project configs (committed, **no token inside**):
+
+- `.cursor/mcp.json` → server `github`
+- `.agents/mcp_config.json` → same
+
+Wrapper: `scripts/mcp-github-wrapper.sh`  
+→ reads `GITHUB_PERSONAL_ACCESS_TOKEN` from `secrets/acso.env`, or falls back to `gh auth token`.
+
+After changing MCP config: **reload MCP / restart Cursor**.
+
+## Token in secrets (optional but good for CI-like MCP)
+
+Add to `secrets/acso.env` (never commit):
+
+```env
+GITHUB_PERSONAL_ACCESS_TOKEN=ghp_...   # or gho_ from gh auth
+```
+
+Fine-grained or classic PAT with at least: repo, pull requests, Actions read/write as needed.
+
+## Related
+
+- Staging deploy CI: `scripts/CI-CD.md`
+- Local deploy slash: `/deploy`
