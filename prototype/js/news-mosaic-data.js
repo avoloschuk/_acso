@@ -19,7 +19,7 @@
     "featured": true
   },
   {
-    "title": "Реінтеграція має починатися з людей: Ірина Іванова виступила на Donbas Media Forum",
+    "title": "Реінтеграція має починатися з людей: Ірина Іванова\nвиступила на Donbas Media Forum",
     "date": "22 жовтня, 2026",
     "href": "news-single.html",
     "img": "img/news/news-03.jpg",
