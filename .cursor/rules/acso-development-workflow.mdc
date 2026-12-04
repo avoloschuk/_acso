@@ -14,13 +14,18 @@ alwaysApply: true
 
 ## Git — source of truth (local repo)
 
+**Code only — must stay WP-ready** (classes / `data-*` / enqueueable JS; content not baked into theme files).
+
 **Commit:**
 
-- `wp-content/themes/acso-child/` (when it exists in repo)
-- `prototype/`
+- `prototype/` **code**: HTML, CSS, JS, fonts, brand logos, `data/*.json` schema/mocks
 - `_docs/`, `scripts/`, `.cursor/rules/`, `.agents/rules/`
+- `wp-content/themes/acso-child/` — only when WP theme stage starts (currently **gitignored**, local scaffold)
 
-**Do not commit:** `secrets/acso.env`, `wp-config.php`, WP core, `uploads/`, server vendor, `_backups/`.
+**Do not commit (content / secrets stay on disk):**
+
+- `prototype/img/{team,board,directions,news}/`, `prototype/content/` — mock media; deploy copies them to staging `/ui/`, Git does not own them
+- `secrets/acso.env`, `wp-config.php`, WP core, `uploads/`, server vendor, `_backups/`
 
 **Do not** use server as primary Git for application code; deploy **from repo → staging**, not edit-only-on-server.
 
@@ -28,11 +33,24 @@ alwaysApply: true
 
 | Artifact | Target | Tool |
 |----------|--------|------|
-| Static **prototype** | `…/ui/` on staging docroot (never prod) | `scripts/deploy-staging-ui.sh` (tar/rsync over SSH) |
+| Static **prototype** (code + on-disk content imgs) | `…/ui/` on staging docroot (never prod) | `scripts/deploy-staging-ui.sh` — wipe + tar/rsync + chmod 755/644 |
 | **acso-child** theme | `wp-content/themes/acso-child/` on **new/staging** WP | SSH rsync/tar when theme exists |
 | WP core, plugins, DB | Installed on server (WP admin / Toolkit / host); **not** in Git |
 
 **FTP** — human fallback only; **prefer SSH** for agent and scripts.
+
+## CI/CD (GitHub Actions → staging only)
+
+```
+feature/* → commit → PR → merge to main → Action deploys prototype/ → staging /ui/
+```
+
+- Workflow: `.github/workflows/deploy-staging-ui.yml` (every **push to `main`**, incl. PR merge).
+- Script: `scripts/deploy-staging-ui.sh` (same as local `/deploy`).
+- Docs + secret setup: `scripts/CI-CD.md`, helper `scripts/gh-set-deploy-secrets.sh`.
+- Repo secrets: `SSH_HOST`, `SSH_USER`, `SSH_PRIVATE_KEY` (key **body**), `STAGING_DOCROOT`, `STAGING_WP_URL` (+ optional `SSH_PORT`).
+- **No production deploy** from CI until cutover is explicitly planned.
+- Gitignored content imgs: CI **preserves** server copies; refresh media with local `/deploy`.
 
 ## Local machine
 
@@ -45,7 +63,7 @@ alwaysApply: true
 - **cPanel MCP:** disabled on shared (`apitokens` off) — use **SSH + `uapi`** and cPanel UI.
 - **WP admin:** humans for Elementor, menus, plugins; **prod admin not for agent writes**.
 - **Agent automation on staging:** **REST API** + **Application Password** (`STAGING_WP_*` in `secrets/acso.env`); optional local MCP wrapping REST — **not** host “AI agents”.
-- **WP-CLI:** use `wp` when present (cPanel WP Toolkit on skm352); else `wp-cli.phar` in `~/bin`. Not bundled with WP wizard — check `which wp`.
+- **WP-CLI:** use `wp` when present (cPanel WP Toolkit on plskm36); else `wp-cli.phar` in `~/bin`. Not bundled with WP wizard — check `which wp`.
 
 ## Databases
 

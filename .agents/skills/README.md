@@ -4,4 +4,10 @@ Optional slash-command skills for this repo live here: `.agents/skills/<skill-na
 
 Antigravity docs: https://antigravity.google/docs/
 
-This project has no committed skills yet. Cursor-specific skills in `~/.cursor/skills-cursor/` are **not** auto-shared — port manually if needed.
+Committed skills:
+
+| Slash | Path | What |
+|-------|------|------|
+| `/deploy` | `.agents/skills/deploy/` (+ `.cursor/skills/deploy/`) | `scripts/deploy-staging-ui.sh` → staging `/ui/` |
+
+Cursor-specific skills in `~/.cursor/skills-cursor/` are **not** auto-shared — port manually if needed.

@@ -4,14 +4,16 @@
     "date": "7 листопада, 2026",
     "href": "news-single.html",
     "img": "img/news/news-01.jpg",
-    "tags": "Блоги"
+    "tags": "featured · Блоги",
+    "featured": true
   },
   {
     "title": "Галина Семенець про майбутнє військово-цивільних адміністрацій: нова колонка у блогах LIGA.net",
     "date": "3 листопада, 2026",
     "href": "news-single.html",
     "img": "img/news/news-02.jpg",
-    "tags": "Блоги"
+    "tags": "featured · Блоги",
+    "featured": true
   },
   {
     "title": "Реінтеграція має починатися з людей: Ірина Іванова виступила на Donbas Media Forum",
@@ -26,14 +28,16 @@
     "date": "17 вересня, 2026",
     "href": "news-single.html",
     "img": "img/news/news-04.jpg",
-    "tags": "Події"
+    "tags": "featured · Події",
+    "featured": true
   },
   {
     "title": "Від стійкості громад до оновлення законодавства: у Києві відбулася XV Всеукраїнська конференція",
     "date": "15 вересня, 2026",
     "href": "news-single.html",
     "img": "img/news/news-05.jpg",
-    "tags": "Події"
+    "tags": "featured · Події",
+    "featured": true
   },
   {
     "title": "Форум місцевої демократії 2026: головні підсумки",

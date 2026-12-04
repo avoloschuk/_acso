@@ -29,7 +29,7 @@ If a tool might affect prod and scope is unclear → **do not call it**; ask use
 - **Writes allowed** only for staging subdomain, staging docroot, and **new staging DB** (not prod DB names).
 - Before mutating: confirm path/domain is staging, not `public_html` prod root.
 
-## Shared hosting (Hostpro, skm352)
+## Shared hosting (Hostpro, plskm36)
 
 - **One PHP version per cPanel user** — applies to all sites on the account until host changes it globally.
-- **MySQL/MariaDB** on skm352 is current enough for WordPress 6.x (per host support); create **separate DB** for staging in cPanel.
+- **MySQL/MariaDB** on plskm36 is current enough for WordPress 6.x (per host support); create **separate DB** for staging in cPanel.

@@ -10,7 +10,10 @@
 | Прототип головної | `prototype/index.html`, `prototype/style.css` |
 | Секрети (локально) | `secrets/acso.env` — **не комітити, не логувати** |
 | Staging (writes OK) | `STAGING_*` у `secrets/acso.env`, URL `https://staging.samoorg.com.ua/` |
-| Деплой статичного UI | `scripts/deploy-staging-ui.sh` → `…/ui/` |
+| Деплой статичного UI | `/deploy` → `scripts/deploy-staging-ui.sh`; **CI:** merge/`push` **main** → Actions (см. `scripts/CI-CD.md`) |
+| CI/CD | `scripts/CI-CD.md` · workflow `deploy-staging-ui.yml` · secrets via `scripts/gh-set-deploy-secrets.sh` |
+| QA staging↔local | `qa-automation/` (Playwright; artifacts не в Git) |
+| Контент-медіа | На диску (`prototype/img/{team,…}/`), **не в Git**; у Git лише код під майбутній WP |
 
 ## Правила агента
 
@@ -22,8 +25,9 @@ Workflow (Git, deploy, cutover): `.agents/rules/acso-development-workflow.md`
 
 ## MCP
 
-- **cPanel:** `cpanel-acso` у `.agents/mcp_config.json` / `.cursor/mcp.json` — креди з `secrets/acso.env` (`CPANEL_API_TOKEN`). Див. `scripts/MCP-CPANEL.md`.
-- Інші сервери — глобально `~/.gemini/config/mcp_config.json` або додай у `.agents/mcp_config.json`.
+- **GitHub:** сервер `github` у `.cursor/mcp.json` / `.agents/mcp_config.json` → `scripts/mcp-github-wrapper.sh` (+ `tools/bin/github-mcp-server`). Токен: `gh auth` або `GITHUB_PERSONAL_ACCESS_TOKEN` у `secrets/acso.env`. Див. `scripts/GITHUB-MCP.md`.
+- **cPanel:** опційно `cpanel-acso` (на shared Hostpro часто `apitokens` off). Див. `scripts/MCP-CPANEL.md`.
+- CLI: `tools/bin/{git,gh}` — у PATH (fish/zsh).
 
 ## Мова
 

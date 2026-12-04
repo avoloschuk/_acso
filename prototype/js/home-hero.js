@@ -1,9 +1,21 @@
 /**
- * Home hero: zero frame (map + mission) ↔ news mosaic slideshow.
+ * Home hero: zero frame (map + mission) ↔ one static 5-tile featured mosaic.
+ * Right once → featured news; left once → zero. No further slides.
  * Mount: [data-home-hero]
+ * WP later: pool = latest posts with tag/meta «featured».
  */
 (function (global) {
   'use strict';
+
+  var HINT_LABEL = 'Новини Асоціації';
+
+  function featuredPool() {
+    var raw = (typeof global.AcsoData !== 'undefined' && Array.isArray(global.AcsoData.newsMosaicPool))
+      ? global.AcsoData.newsMosaicPool
+      : (global.AcsoNewsMosaic && global.AcsoNewsMosaic.DEFAULT_POOL) || [];
+    var featured = raw.filter(function (item) { return !!item.featured; });
+    return featured.slice(0, 5);
+  }
 
   function initHomeHeroNews() {
     var hero = document.querySelector('[data-home-hero]');
@@ -18,16 +30,17 @@
     var hint = hero.querySelector('[data-mosaic-hint]');
     if (!mosaicRoot || !mosaicWrap || !controls || !nextBtn) return null;
 
-    var ACTIVATE_MS = 5000;
-    var AUTOPLAY_MS = 8000;
     var live = false;
     var mosaicApi = null;
-    var activateTimer = null;
+
+    function setHint() {
+      if (hint) hint.textContent = HINT_LABEL;
+    }
 
     function setZeroControls() {
       if (prevBtn) prevBtn.disabled = true;
       if (nextBtn) nextBtn.disabled = false;
-      if (hint) hint.textContent = 'Новини Асоціації';
+      setHint();
     }
 
     function showZeroFrame() {
@@ -45,16 +58,14 @@
       mosaicWrap.setAttribute('aria-hidden', 'true');
       setZeroControls();
       nextBtn.addEventListener('click', onZeroNext);
-      scheduleAutoEnter();
     }
 
     function enterNewsMode() {
       if (live) return;
+      var pool = featuredPool();
+      if (!pool.length) return;
+
       live = true;
-      if (activateTimer) {
-        clearTimeout(activateTimer);
-        activateTimer = null;
-      }
       nextBtn.removeEventListener('click', onZeroNext);
       hero.classList.add('is-live');
       if (zero) {
@@ -68,7 +79,10 @@
         mosaicApi = null;
       }
       mosaicApi = global.AcsoNewsMosaic.mount(mosaicRoot, {
-        autoplayMs: AUTOPLAY_MS,
+        pool: pool,
+        autoplayMs: 0,
+        staticFrame: true,
+        hintText: HINT_LABEL,
         controlsRoot: controls,
         prevBtn: prevBtn,
         nextBtn: nextBtn,
@@ -76,16 +90,12 @@
         keyTarget: hero,
         onReachStart: showZeroFrame,
       });
+      setHint();
     }
 
     function onZeroNext(e) {
       e.preventDefault();
       enterNewsMode();
-    }
-
-    function scheduleAutoEnter() {
-      if (activateTimer) clearTimeout(activateTimer);
-      activateTimer = setTimeout(enterNewsMode, ACTIVATE_MS);
     }
 
     nextBtn.addEventListener('click', onZeroNext);
@@ -95,7 +105,6 @@
     });
     if (!hero.hasAttribute('tabindex')) hero.setAttribute('tabindex', '0');
     setZeroControls();
-    scheduleAutoEnter();
 
     return { enterNewsMode: enterNewsMode, showZeroFrame: showZeroFrame };
   }

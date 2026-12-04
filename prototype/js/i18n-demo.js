@@ -37,6 +37,7 @@
   };
 
   var HOME_PAGE_EN = {
+    org: 'Association for Self-Organization of the Population',
     h1: 'Strong communities — the foundation of a democratic Ukraine',
     lead: 'We promote democracy and capable communities through residents’ self-organization and meaningful civic participation<br>in local affairs.',
   };
@@ -66,11 +67,16 @@
     headings.forEach(function (el) { el.dataset.labelUk = el.textContent.trim(); });
 
     var homeHead = document.querySelector('.page-head--home');
+    var homeOrg = homeHead ? homeHead.querySelector('.page-head__org') : null;
     var homeH1 = homeHead ? homeHead.querySelector('h1') : null;
     var homeLead = homeHead ? homeHead.querySelector('.page-head__lead') : null;
     var homeUk = null;
     if (homeH1 && homeLead) {
-      homeUk = { h1: homeH1.innerHTML, lead: homeLead.innerHTML };
+      homeUk = {
+        org: homeOrg ? homeOrg.innerHTML : '',
+        h1: homeH1.innerHTML,
+        lead: homeLead.innerHTML
+      };
     }
 
     function apply(lang) {
@@ -89,9 +95,11 @@
       });
       if (homeUk && homeH1 && homeLead) {
         if (lang === 'en') {
+          if (homeOrg) homeOrg.textContent = HOME_PAGE_EN.org;
           homeH1.textContent = HOME_PAGE_EN.h1;
           homeLead.innerHTML = HOME_PAGE_EN.lead;
         } else {
+          if (homeOrg) homeOrg.innerHTML = homeUk.org;
           homeH1.innerHTML = homeUk.h1;
           homeLead.innerHTML = homeUk.lead;
         }

@@ -8,7 +8,7 @@ alwaysApply: true
 ## Staging на тому ж хостингу
 1. **Subdomain** (напр. `staging.`) → окремий document root, **окрема MySQL** (нова БД у cPanel).
 2. **PHP (shared Hostpro/HostSila):** одна версія PHP **на весь cPanel-акаунт** — не окремо «тільки для staging». Підняти PHP до 8.x = для prod і staging разом; до cutover узгодити з замовником, backup prod. (Підтверджено суппортом Hostpro.)
-3. **MySQL на skm352:** актуальна версія, підходить для WordPress 6.x — staging БД створюємо окремо.
+3. **MySQL на plskm36:** актуальна версія, підходить для WordPress 6.x — staging БД створюємо окремо.
 4. Чистий WP + Hello Elementor + acso-child + мінімальні плагіни.
 5. `disallow indexing` / basic auth на staging до запуску.
 6. **Prod не змінювати** до cutover; спочатку **full backup** prod (cPanel + dump + uploads).
