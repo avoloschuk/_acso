@@ -33,8 +33,10 @@ alwaysApply: true
 
 ## Організація
 - Замовник: ВГО «Асоціація сприяння самоорганізації населення»
-- Старий домен: **samoorg.com.ua**
-- Staging: окремий **subdomain + окрема БД** (не WP у підпапці prod без ізоляції). На shared — **одна PHP на акаунт** (prod+staging); MySQL на plskm36 — OK для WP 6.x.
+- Старий домен: **samoorg.com.ua** (акаунт `samoorg`, PHP ~7.3) — **read-only** до cutover
+- Prototype preview: `https://staging.samoorg.com.ua/ui/` на **старому** акаунті (статика, не CMS)
+- **Новий WP:** окремий хостинг-акаунт, PHP 8.2/8.3, своя порожня БД. Не ставити WP 6.x на старий cPanel (одна PHP на акаунт).
+- Міграція даних: ETL (extract → transform → load) у **нову** БД. Не імпортувати prod dump «як є».
 - **Локальний WP:** Docker на `http://localhost:8080` (`./scripts/local-wp-up.sh`). Не прод і не заміна нового хостингу.
 
 ## Мова роботи агента
