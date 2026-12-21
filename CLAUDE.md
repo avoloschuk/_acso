@@ -19,6 +19,7 @@
 | Техархітектура | `_docs/implementation_plan.md` |
 | Прототип | `prototype/index.html`, `prototype/style.css` |
 | Секрети | `secrets/acso.env` — **не комітити, не логувати** |
+| Локальний WP | `./scripts/local-wp-up.sh` → http://localhost:8080 |
 | Staging | `https://staging.samoorg.com.ua/` (`STAGING_*` у env) |
 | Деплой UI | `/deploy-local` (SSH з машини) · `/deploy-git` (PR → `main` → Actions) |
 | CI/CD + semver | `scripts/CI-CD.md`, `prototype/VERSION` |

@@ -8,6 +8,7 @@ secrets/ssh/
 .env
 .env.*
 !.env.example
+docker/.env
 wp-config.php
 wp-content/uploads/
 wp-content/cache/

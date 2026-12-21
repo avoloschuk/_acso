@@ -62,9 +62,10 @@ feature/* → commit → PR → merge to main → Action deploys prototype/ → 
 
 ## Local machine
 
-- **No full local WordPress** (no Docker WP sandbox required).
+- **Local WordPress (Docker):** `docker/` + `./scripts/local-wp-up.sh` → http://localhost:8080 (WP 7.2, PHP 8.4, MariaDB 11.4). Секрети лише в `docker/.env` (gitignored). Деталі: `docker/README.md`.
 - **UX / layout:** `prototype/` static HTML → deploy to `/ui/` for approval.
-- **Real WP behavior:** test on **remote staging** URL; screenshots/Playwright against staging, not mandatory local WP.
+- ETL / перенос статей можна ганяти на локальному Docker WP до нового хостингу.
+- Writes на хостинг як і раніше лише staging / новий акаунт; **prod read-only**.
 
 ## WordPress tooling (no host MCP)
 

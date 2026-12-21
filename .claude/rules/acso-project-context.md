@@ -34,6 +34,7 @@ description: "ACSO site migration — project context, sources of truth, secrets
 - Замовник: ВГО «Асоціація сприяння самоорганізації населення»
 - Старий домен: **samoorg.com.ua**
 - Staging: окремий **subdomain + окрема БД** (не WP у підпапці prod без ізоляції). На shared — **одна PHP на акаунт** (prod+staging); MySQL на plskm36 — OK для WP 6.x.
+- **Локальний WP:** Docker на `http://localhost:8080` (`./scripts/local-wp-up.sh`). Не прод і не заміна нового хостингу.
 
 ## Мова роботи агента
 - Документація клієнта — українською; з розробником можна російською/англійською.
