@@ -16,6 +16,13 @@ description: "ACSO dev workflow — Git, deploy, hosting split, cutover, WP tool
 
 **Code only — must stay WP-ready** (classes / `data-*` / enqueueable JS; content not baked into theme files).
 
+### Author identity (agents)
+
+- Commits / amend / tags: **Andrii Voloshchuk \<avoloshchuk@fairwaydev.com\>** via `GIT_AUTHOR_*` / `GIT_COMMITTER_*` (do **not** change global `git config`).
+- **Never** add `Co-authored-by: Cursor <cursoragent@cursor.com>` (or any Cursor co-author trailer).
+- If the environment injects that trailer on `git commit`, rewrite the tip with `git commit-tree` + `git reset --hard` so the message has no Cursor co-author.
+- PR bodies: no «Made with Cursor» footer unless the user asks.
+
 **Commit:**
 
 - `prototype/` **code**: HTML, CSS, JS, fonts, brand logos, `data/*.json` schema/mocks
