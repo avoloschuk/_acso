@@ -65,7 +65,7 @@ Env: коли з’явиться другий акаунт — блок `NEW_HO
 
 ## Зараз (черга)
 1. Замовити **другий хостинг** PHP 8.2/8.3 + SSH.
-2. Порожня БД + чистий WP + Hello + acso-child + мінімум плагінів; noindex / basic auth.
+2. Порожня БД + чистий WP + тема `acso` + мінімум плагінів; noindex / basic auth.
 3. Backup prod → Extract → Transform → Load на новий WP.
 4. Playwright + 301 table → cutover пізніше.
 

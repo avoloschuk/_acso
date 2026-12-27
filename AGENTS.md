@@ -1,6 +1,6 @@
 # ACSO (ВГО АСН) — workspace для агентів
 
-Міграція **samoorg.com.ua** → новий WordPress (бренд ACSO, Elementor free, child theme). **Production лише read-only** до cutover.
+Міграція **samoorg.com.ua** → новий WordPress (бренд ACSO, власна тема `acso`, блочний редактор). **Production лише read-only** до cutover.
 
 Один проєкт — три IDE з **однаковими** правилами / skills / GitHub MCP:
 

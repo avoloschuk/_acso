@@ -7,7 +7,7 @@
 |-------|------|
 | `/deploy-local` | staging `/ui/` з цієї машини (`deploy-staging-ui.sh`) |
 | `/deploy-git` | staging `/ui/` через PR → `main` → GitHub Actions |
-| `/wp-compat` | audit prototype → acso-child / Elementor fit |
+| `/wp-compat` | audit prototype → theme `acso` fit |
 
 Не змішувати local і git deploy в одному skill.
 

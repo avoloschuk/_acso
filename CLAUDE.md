@@ -1,6 +1,6 @@
 # ACSO (ВГО АСН) — Claude Code
 
-Міграція **samoorg.com.ua** → новий WordPress (бренд ACSO, Elementor free, child theme). **Production лише read-only** до cutover.
+Міграція **samoorg.com.ua** → новий WordPress (бренд ACSO, власна тема `acso`, блочний редактор). **Production лише read-only** до cutover.
 
 Цей файл + `.claude/rules/` — інструкції для **Claude Code**. Ті самі політики живуть у:
 

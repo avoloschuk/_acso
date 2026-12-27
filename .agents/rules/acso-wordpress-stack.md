@@ -1,6 +1,6 @@
 ---
 trigger: always_on
-description: "ACSO WordPress stack — Elementor, theme, plugins, Git scope"
+description: "ACSO WordPress stack — own theme acso, block editor, plugins, Git scope"
 ---
 
 # WordPress — технічний стек ACSO
@@ -11,14 +11,14 @@ description: "ACSO WordPress stack — Elementor, theme, plugins, Git scope"
 - Оновлення ядра/плагінів через адмінку; кастомізація лише через **child theme** (`functions.php`, хуки), не правки файлів плагінів.
 
 ## Тема та редактор
-- **Hello Elementor** + **acso-child** (`wp-content/themes/acso-child/`).
-- **Elementor (free)** — головна та статичні landing; Kit/шаблони з бренд-кольорами.
-- **Header/footer, CPT single/archive** — у child theme (CSS/HTML з `prototype/`). Elementor Pro **не закладати**; Theme Builder на весь сайт без Pro не розраховувати.
-- **Потоковий контент** (новини, аналітика, бібліотека, партнери): шаблони теми + звичайний post content, **не** Elementor на кожну статтю.
-- Gutenberg — у ядрі WP; не основний інструмент для marketing-сторінок.
+- Власна класична тема **`acso`** без батьківської (`wp-content/themes/acso/`). Hello Elementor та `acso-child` **не використовуємо** (рішення 2026-12-27).
+- Редактор — **блочний (Gutenberg)** з ядра WP, **без Elementor**. Landing-секції — block patterns і власні динамічні блоки теми; `theme.json` + editor styles, щоб редактор виглядав як сайт.
+- **Header/footer, CPT single/archive** — PHP-шаблони теми (CSS/HTML з `prototype/`), вибірки через `WP_Query`.
+- **Потоковий контент** (новини, аналітика, бібліотека, партнери): шаблони теми + звичайний post content.
+- Додаткові плагіни для полів/блоків (напр. Secure Custom Fields) — лише за потреби й після погодження.
 
 ## Контент не в коді
-Тексти, блоки landing, меню, футер, хайлайти головної — редаговані з адмінки (Elementor/меню/опції). У темі — структура, стилі, CPT, шаблони, не hardcoded copy.
+Тексти, блоки landing, меню, футер, хайлайти головної — редаговані з адмінки (блочний редактор/меню/опції). У темі — структура, стилі, CPT, шаблони, не hardcoded copy.
 
 ## CPT (реєстрація в `functions.php`, без CPT UI якщо типи фіксовані)
 - `analytics` — аналітика
@@ -31,7 +31,7 @@ description: "ACSO WordPress stack — Elementor, theme, plugins, Git scope"
 ## Плагіни — мінімум, переважно free
 | Призначення | Рекомендація |
 |-------------|--------------|
-| Page builder | Elementor |
+| Редактор | Gutenberg (ядро), без page builder |
 | SEO | Yoast або Rank Math (free) |
 | i18n | Polylang (free) — WPML лише якщо замовник оплатить і погодить |
 | Форми | Contact Form 7 + antispam |
@@ -41,7 +41,7 @@ description: "ACSO WordPress stack — Elementor, theme, plugins, Git scope"
 **Не** тягнути legacy-плагіни з prod (старий cache, дублікатори, зайві slider/builder). **Платні** плагіни — тільки з письмовим погодженням (вартість, ліцензія замовнику) згідно ТЗ.
 
 ## Git — що комітити
-- `wp-content/themes/acso-child/`
+- `wp-content/themes/acso/`
 - `prototype/` (референс)
 - `_docs/`, скрипти ETL/Playwright, `.cursor/rules/`, `.agents/rules/`
 - **Не** комітити: `secrets/acso.env`, `wp-config.php`, `uploads/`, ядро WP, vendor з сервера
@@ -51,4 +51,4 @@ description: "ACSO WordPress stack — Elementor, theme, plugins, Git scope"
 - Плагіни/БД на сервері — окремо від Git.
 
 ## Backward compatibility
-Зміни лише через хуки child theme; оновлення Elementor/плагінів не повинні затирати кастомний код.
+Кастомний код живе в темі `acso`; правки плагінів і ядра не робимо, тож оновлення їх не затирають.

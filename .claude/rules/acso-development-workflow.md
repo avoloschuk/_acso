@@ -27,7 +27,7 @@ description: "ACSO dev workflow — Git, deploy, hosting split, cutover, WP tool
 
 - `prototype/` **code**: HTML, CSS, JS, fonts, brand logos, `data/*.json` schema/mocks
 - `_docs/`, `scripts/`, `.cursor/rules/`, `.agents/rules/`
-- `wp-content/themes/acso-child/` — only when WP theme stage starts (currently **gitignored**, local scaffold)
+- `wp-content/themes/acso/` — the site theme (versioned; `acso-child` is a gitignored legacy scaffold, do not extend)
 
 **Do not commit (content / secrets stay on disk):**
 
@@ -41,7 +41,7 @@ description: "ACSO dev workflow — Git, deploy, hosting split, cutover, WP tool
 | Artifact | Target | Tool |
 |----------|--------|------|
 | Static **prototype** (code + on-disk content imgs) | `…/ui/` on staging docroot (never prod) | `scripts/deploy-staging-ui.sh` — wipe + tar/rsync + chmod 755/644 |
-| **acso-child** theme | `wp-content/themes/acso-child/` on **new/staging** WP | SSH rsync/tar when theme exists |
+| **acso** theme | `wp-content/themes/acso/` on **new/staging** WP | SSH rsync/tar when theme exists |
 | WP core, plugins, DB | Installed on server (WP admin / Toolkit / host); **not** in Git |
 
 **FTP** — human fallback only; **prefer SSH** for agent and scripts.
@@ -70,7 +70,7 @@ feature/* → commit → PR → merge to main → Action deploys prototype/ → 
 ## WordPress tooling (no host MCP)
 
 - **cPanel MCP:** disabled on shared (`apitokens` off) — use **SSH + `uapi`** and cPanel UI.
-- **WP admin:** humans for Elementor, menus, plugins; **prod admin not for agent writes**.
+- **WP admin:** humans for content, menus, plugins; **prod admin not for agent writes**.
 - **Agent automation on staging:** **REST API** + **Application Password** (`STAGING_WP_*` in `secrets/acso.env`); optional local MCP wrapping REST — **not** host “AI agents”.
 - **WP-CLI:** use `wp` when present (cPanel WP Toolkit on plskm36); else `wp-cli.phar` in `~/bin`. Not bundled with WP wizard — check `which wp`.
 
