@@ -1,5 +1,10 @@
 name: acso-local
 
+# Three containers, one shared MariaDB with two databases:
+#   db           -> MariaDB 11.4, databases: acso (legacy copy), acso_dev (new site)
+#   wp-legacy    -> old prod copy on http://localhost:8080 (no acso-child mounted)
+#   wp-dev       -> clean WP + acso-child on http://localhost:8081 (development)
+
 services:
   db:
     image: mariadb:11.4
@@ -11,6 +16,8 @@ services:
       MARIADB_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     volumes:
       - acso_db:/var/lib/mysql
+      # Runs only on first init of an empty volume; see scripts/local-wp-up.sh for existing volumes.
+      - ./initdb:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 5s
@@ -18,7 +25,7 @@ services:
       retries: 24
       start_period: 10s
 
-  wordpress:
+  wp-legacy:
     image: wordpress:7.2-php8.4-apache
     restart: unless-stopped
     depends_on:
@@ -39,12 +46,34 @@ services:
         define('WP_DEBUG_DISPLAY', false);
     volumes:
       - acso_wp:/var/www/html
+
+  wp-dev:
+    image: wordpress:7.2-php8.4-apache
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${WP_DEV_PORT:-8081}:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: ${MYSQL_USER}
+      WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD}
+      WORDPRESS_DB_NAME: ${MYSQL_DEV_DATABASE:-acso_dev}
+      WORDPRESS_TABLE_PREFIX: wp_
+      WORDPRESS_DEBUG: "1"
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_ENVIRONMENT_TYPE', 'local');
+        define('WP_DEBUG_LOG', true);
+        define('WP_DEBUG_DISPLAY', false);
+    volumes:
+      - acso_dev_wp:/var/www/html
       - ../wp-content/themes/acso-child:/var/www/html/wp-content/themes/acso-child
 
-  wpcli:
+  wpcli-legacy:
     image: wordpress:cli-php8.4
     depends_on:
-      wordpress:
+      wp-legacy:
         condition: service_started
       db:
         condition: service_healthy
@@ -57,9 +86,28 @@ services:
       WORDPRESS_DB_NAME: ${MYSQL_DATABASE}
     volumes:
       - acso_wp:/var/www/html
+    entrypoint: ["wp"]
+
+  wpcli-dev:
+    image: wordpress:cli-php8.4
+    depends_on:
+      wp-dev:
+        condition: service_started
+      db:
+        condition: service_healthy
+    profiles: ["cli"]
+    user: "33:33"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: ${MYSQL_USER}
+      WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD}
+      WORDPRESS_DB_NAME: ${MYSQL_DEV_DATABASE:-acso_dev}
+    volumes:
+      - acso_dev_wp:/var/www/html
       - ../wp-content/themes/acso-child:/var/www/html/wp-content/themes/acso-child
     entrypoint: ["wp"]
 
 volumes:
   acso_db:
   acso_wp:
+  acso_dev_wp:
