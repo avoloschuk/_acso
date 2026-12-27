@@ -1,11 +1,11 @@
 ---
-description: "Prototype must map cleanly into acso-child + Elementor — content in WP, chrome in theme"
+description: "Prototype must map cleanly into the acso theme — content in WP, chrome in theme"
 ---
 
 
 # Прототип → WordPress (обов’язково при дизайні)
 
-Мета: усе, що зараз у `prototype/` (HTML / CSS / JS), пізніше лягає в **Hello Elementor + `acso-child`** без «витягування коду на сторінку» і без переписування під WP. У WordPress лишається **контент**; структура, стилі, поведінка — у темі (і мінімум Elementor на landing).
+Мета: усе, що зараз у `prototype/` (HTML / CSS / JS), лягає у власну тему **`acso`** без «витягування коду на сторінку» і без переписування під WP. У WordPress лишається **контент**; структура, стилі, поведінка — у темі. Elementor і Hello не використовуємо.
 
 ## Розподіл відповідальності (не змішувати)
 
@@ -14,8 +14,8 @@ description: "Prototype must map cleanly into acso-child + Elementor — content
 | Chrome (header, footer, nav, lang, search icon) | повторюваний markup у HTML | `header.php` / `footer.php`, `wp_nav_menu()`, theme partials |
 | Стилі / токени | `prototype/style.css`, CSS variables | enqueue child `style.css` (+ fonts) |
 | Поведінка UI | `prototype/script.js`, `prototype/js/*.js` | `wp_enqueue_script` з теми; без inline у контенті |
-| Landing-секції (головна, «Про нас» блоки) | semantic `<section>` | Elementor **free** sections **або** theme templates; класи з прототипу |
-| Потоковий контент (новини, аналітика, бібліотека, партнери) | картки / mosaic / archives | CPT + theme templates (`archive-*.php`, `single-*.php`, parts) — **не** Elementor на кожен пост |
+| Landing-секції (головна, «Про нас» блоки) | semantic `<section>` | Block patterns / динамічні блоки теми; класи з прототипу |
+| Потоковий контент (новини, аналітика, бібліотека, партнери) | картки / mosaic / archives | CPT + theme templates (`archive-*.php`, `single-*.php`, parts) |
 | Тексти, URL, списки матеріалів | зараз mock у HTML/JS | пости / CPT / options / ACF-подібні meta — **не** хардкод у темі на проді |
 | Бінарний контент (фото команди, напрямів, новин) | `prototype/img/{team,board,directions,news}/` — **не в Git** | Media Library / featured / term meta; деплой прототипу тягне файли з диска |
 
@@ -27,13 +27,13 @@ description: "Prototype must map cleanly into acso-child + Elementor — content
 |---------------------|----------------------------|
 | HTML-структура, CSS, JS, `prototype/data/*.json` (контракт/mock schema) | Бінарні фото: `prototype/img/{team,board,directions,news}/`, `prototype/content/` |
 | Правила, скрипти, `_docs/` | Секрети, uploads, ядро WP |
-| `acso-child` — **коли** повернемо в репо для WP-етапу (зараз gitignored, локальний scaffold) | Контент-медіа взагалі ніколи як «файли теми» |
+| `wp-content/themes/acso/` — код теми | Контент-медіа взагалі ніколи як «файли теми» |
 
 **Правило:** версіонуємо лише код, і він має бути **готовий до натягування на WordPress** (семантичні класи, `data-*` mount, дані окремо від chrome). Контентні бінарники — локально + на staging через деплой; у WP стануть Media Library / CPT meta, не файлами репозиторію. Див. `.gitignore`, `prototype/img/CONTENT.md`.
 
 ## Як писати прототип «під тему»
 
-1. **Semantic sections** з стабільними класами BEM/`block__elem` (`.page-head`, `.home-hero`, `.news-mosaic`, `.subnav`, `.section-header`) — ті самі класи підуть у PHP/Elementor CSS.
+1. **Semantic sections** з стабільними класами BEM/`block__elem` (`.page-head`, `.home-hero`, `.news-mosaic`, `.subnav`, `.section-header`) — ті самі класи підуть у PHP-шаблони та блоки.
 2. **Не** інлайнити великі CSS у HTML; усе в `style.css` (або модульний CSS, який потім змерджиться в child).
 3. **JS як бібліотеки**, не як одноразові скрипти внизу сторінки:
    - приклад: `prototype/js/news-mosaic.js` → `AcsoNewsMosaic.mount(...)` → у темі `assets/js/news-mosaic.js` + init у `main.js` / `functions.php`.
@@ -44,12 +44,12 @@ description: "Prototype must map cleanly into acso-child + Elementor — content
 7. **Зображення** — осмислені імена/шляхи; у WP стануть attachment URL / featured image. Не base64 у CSS.
 8. **Мови** — прототипний EN switch не диктує prod; у WP — Polylang. Не будувати i18n так, щоб потім ламати тему.
 
-## Elementor vs тема
+## Блочний редактор vs тема
 
-- **Elementor free:** головна та статичні landing (секції з прототипу), Kit з бренд-кольорами.
-- **Тема (обов’язково):** header/footer, CPT archive/single, картки, mosaic/hero news control, forms chrome, map RC.
-- **Не** дублювати великий CSS віджетами Elementor — глобальні класи з `style.css` / child theme.
-- Elementor Pro / Theme Builder на весь сайт — **не** закладати.
+- **Редактор:** тексти й фото landing-секцій — у block patterns; менеджер переставляє та приховує секції.
+- **Тема (обов’язково):** header/footer, CPT archive/single, картки, mosaic/hero, forms chrome, map RC.
+- **Не** дублювати великий CSS у налаштуваннях блоків — класи з `style.css` прототипу.
+- Динаміка (новини, напрямки, карта) — PHP-блоки з `render_callback`, дані з CPT.
 
 ## Референс-файли
 
@@ -57,7 +57,7 @@ description: "Prototype must map cleanly into acso-child + Elementor — content
 - `prototype/style.css` — canonical styles / tokens (source of truth).
 - `prototype/js/` — модулі (`main.js` boot); `prototype/data/` — mock JSON для query-контракту.
 - `prototype/script.js` — **deprecated** stub.
-- `wp-content/themes/acso-child/` — Hello Elementor child; sync: `scripts/sync-theme-assets.sh`.
+- `wp-content/themes/acso/` — тема сайту (каркас створюється на наступному етапі).
 - `i18n-demo.js` — лише прототип; у WP **не** enqueue (Polylang).
 
 ## Чеклист перед «це готово до теми»
@@ -81,4 +81,4 @@ description: "Prototype must map cleanly into acso-child + Elementor — content
 
 ## Git (коротко)
 
-Комітити код прототипу (`prototype/` без content-img), правила, скрипти. **Не** комітити контентні бінарники, секрети, uploads, ядро WP. Elementor JSON — лише якщо свідомо в `elementor-templates/`.
+Комітити код прототипу (`prototype/` без content-img), тему `acso`, правила, скрипти. **Не** комітити контентні бінарники, секрети, uploads, ядро WP.

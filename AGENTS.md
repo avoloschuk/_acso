@@ -1,6 +1,6 @@
 # ACSO (ВГО АСН) — workspace для агентів
 
-Міграція **samoorg.com.ua** → новий WordPress (бренд ACSO, Elementor free, child theme). **Production лише read-only** до cutover.
+Міграція **samoorg.com.ua** → новий WordPress (бренд ACSO, власна тема `acso`, блочний редактор). **Production лише read-only** до cutover.
 
 Один проєкт — три IDE з **однаковими** правилами / skills / GitHub MCP:
 
@@ -23,6 +23,7 @@
 | Техархітектура | `_docs/implementation_plan.md` |
 | Прототип головної | `prototype/index.html`, `prototype/style.css` |
 | Секрети (локально) | `secrets/acso.env` — **не комітити, не логувати** |
+| Локальний WordPress | `./scripts/local-wp-up.sh` → http://localhost:8080 (`docker/README.md`) |
 | Staging (writes OK) | `STAGING_*` у `secrets/acso.env`, URL `https://staging.samoorg.com.ua/` |
 | Деплой статичного UI | `/deploy-local` → `scripts/deploy-staging-ui.sh`; `/deploy-git` → PR → `main` → Actions (див. `scripts/CI-CD.md`) |
 | CI/CD + semver | `scripts/CI-CD.md`, `prototype/VERSION` |

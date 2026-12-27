@@ -10,13 +10,13 @@ description: "ACSO site migration — project context, sources of truth, secrets
 
 ## Джерела правди (пріоритет)
 1. `_docs/ТЗ сайт.docx` — функціональні вимоги замовника
-2. `_docs/implementation_plan.md` — технічна архітектура (оновлена під Elementor)
+2. `_docs/implementation_plan.md` — технічна архітектура (власна тема `acso`)
 3. `prototype/` — затверджений візуал головної (`index.html`, `style.css`, assets)
 4. `_docs/brandbook_assets/`, `design_tokens.css` — бренд
 5. `_docs/структура сайту.docx` — ієрархія розділів
 6. `_agreement/` — договір, строки, етапи оплати
 
-Якщо **client_proposal.md** суперечить ТЗ або `implementation_plan.md` (напр. «без Elementor») — **керуватися ТЗ + implementation_plan + рішенням команди: Elementor free для landing**.
+Редактор і тема: **блочний редактор (Gutenberg) + власна тема `acso`, без Elementor** (рішення 2026-12-27; ТЗ §4.2 вимагає візуальний або блочний редактор, Elementor «не принципово», інший конструктор — після погодження із замовником: **повідомити замовника**). `client_proposal.md` та інші старі згадки Elementor/Hello вважати застарілими.
 
 ## Строки (договір, орієнтир)
 - **01.10–31.10** — дизайн і погодження (прототип головної вже є; потрібні типові inner-шаблони)
@@ -32,8 +32,11 @@ description: "ACSO site migration — project context, sources of truth, secrets
 
 ## Організація
 - Замовник: ВГО «Асоціація сприяння самоорганізації населення»
-- Старий домен: **samoorg.com.ua**
-- Staging: окремий **subdomain + окрема БД** (не WP у підпапці prod без ізоляції). На shared — **одна PHP на акаунт** (prod+staging); MySQL на plskm36 — OK для WP 6.x.
+- Старий домен: **samoorg.com.ua** (акаунт `samoorg`, PHP ~7.3) — **read-only** до cutover
+- Prototype preview: `https://staging.samoorg.com.ua/ui/` на **старому** акаунті (статика, не CMS)
+- **Новий WP:** окремий хостинг-акаунт, PHP 8.2/8.3, своя порожня БД. Не ставити WP 6.x на старий cPanel (одна PHP на акаунт).
+- Міграція даних: ETL (extract → transform → load) у **нову** БД. Не імпортувати prod dump «як є».
+- **Локальний WP:** Docker на `http://localhost:8080` (`./scripts/local-wp-up.sh`). Не прод і не заміна нового хостингу.
 
 ## Мова роботи агента
 - Документація клієнта — українською; з розробником можна російською/англійською.

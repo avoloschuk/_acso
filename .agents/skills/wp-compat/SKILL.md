@@ -1,27 +1,27 @@
 ---
 name: wp-compat
 description: >-
-  Audit prototype/ for WordPress theme fit (acso-child + Elementor).
+  Audit prototype/ for WordPress theme fit (own theme acso + block editor).
   Use for /wp-compat, «WP ready», «как ляжет в тему», folder mapping check.
 disable-model-invocation: true
 ---
 
 # WP compat check (`/wp-compat`)
 
-Проверка: текущий `prototype/` можно натянуть на **Hello Elementor + `acso-child`** без «дикого HTML в контенте» — chrome/CSS/JS в теме, тексты/медиа в WP.
+Проверка: текущий `prototype/` можно натянуть на собственную тему **`acso`** без «дикого HTML в контенте» — chrome/CSS/JS в теме, тексты/медиа в WP.
 
 Канон правил: `.agents/rules/acso-theme-and-prototype.md` (+ `.cursor` / `.claude` копии).
 
 ## Когда запускать
 
 - После крупного UI (hero, mosaic, archives, chrome)
-- Перед началом PHP-шаблонов / Elementor kit
+- Перед началом PHP-шаблонов и блоков темы
 - По просьбе «проверь WP» / `/wp-compat`
 
 ## Целевая раскладка темы
 
 ```
-wp-content/themes/acso-child/
+wp-content/themes/acso/
   style.css              # child header only
   functions.php          # enqueue, CPT, hooks
   header.php / footer.php
@@ -39,12 +39,12 @@ wp-content/themes/acso-child/
 | Prototype | WordPress |
 |-----------|-----------|
 | `header` / `footer` copy | `header.php` / `footer.php` + menus |
-| `.page-head`, `.home-hero`, `.news-mosaic`, `.dir-focus` | theme parts / Elementor sections **с теми же классами** |
+| `.page-head`, `.home-hero`, `.news-mosaic`, `.dir-focus` | theme parts / block patterns **с теми же классами** |
 | `[data-home-hero]`, `[data-news-mosaic]`, `[data-dir-focus]` | PHP markup + enqueue JS mount |
 | `data/*.json` mock | CPT / REST / `WP_Query` |
 | `img/{team,board,directions,news}/` | Media Library (не файлы темы) |
-| Landing copy | options / Elementor / page content |
-| CPT archives | theme templates, **не** Elementor на каждый пост |
+| Landing copy | options / block editor / page content |
+| CPT archives | theme templates |
 
 ## Чеклист (пройти и отчитаться)
 
@@ -88,7 +88,7 @@ wp-content/themes/acso-child/
 ```bash
 ./scripts/sync-theme-assets.sh
 rg -n "data-(home-hero|news-mosaic|dir-focus)" prototype/
-rg -n "wp_enqueue_script|i18n-demo" wp-content/themes/acso-child/functions.php
+rg -n "wp_enqueue_script|i18n-demo" wp-content/themes/acso/functions.php
 ```
 
 Show shell commands + short output (learning preference).
