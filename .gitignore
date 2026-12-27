@@ -21,8 +21,14 @@ prototype/img/directions/
 prototype/img/news/
 prototype/content/
 
-# Theme PHP scaffold — local only until WP staging theme work; not part of static prototype.
+# Old Hello-child scaffold, unused since theme acso.
 wp-content/themes/acso-child/
+
+# Generated from prototype/ by scripts/sync-theme-assets.sh (wp.css and editor.css are sources).
+wp-content/themes/acso/assets/css/main.css
+wp-content/themes/acso/assets/js/
+wp-content/themes/acso/assets/fonts/
+wp-content/themes/acso/assets/img/
 
 # Legacy path; suite lives in qa-automation/ (artifacts/node_modules ignored there)
 _qa/

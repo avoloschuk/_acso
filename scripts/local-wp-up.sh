@@ -2,7 +2,7 @@
 # Bring up the local Docker stack (3 containers, one MariaDB server, two databases):
 #   db        MariaDB 11.4   databases: acso (legacy copy), acso_dev (new site)
 #   wp-legacy old prod copy  http://localhost:8080   (existing data, not reinstalled here)
-#   wp-dev    clean WP + acso-child  http://localhost:8081   (development)
+#   wp-dev    clean WP + theme acso  http://localhost:8081   (development)
 # Staging/prod are not touched.
 set -euo pipefail
 
@@ -47,7 +47,8 @@ set +a
 WP_DEV_URL="${WP_DEV_URL:-http://localhost:${WP_DEV_PORT:-8081}}"
 WP_DEV_TITLE="${WP_DEV_TITLE:-ACSO Dev}"
 
-mkdir -p "$ROOT/wp-content/themes/acso-child"
+mkdir -p "$ROOT/wp-content/themes/acso"
+"$ROOT/scripts/sync-theme-assets.sh"
 
 "${COMPOSE[@]}" pull db wp-legacy wp-dev
 "${COMPOSE[@]}" up -d --remove-orphans db wp-legacy wp-dev
@@ -99,6 +100,7 @@ else
     --skip-email
   wp_dev language core install uk --activate || true
   wp_dev rewrite structure '/%postname%/' --hard
+  wp_dev theme activate acso
   wp_dev option update blogdescription 'Dev-стенд ACSO (нова версія)'
   wp_dev option update timezone_string 'Europe/Kyiv'
 fi

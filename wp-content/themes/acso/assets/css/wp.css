@@ -1,0 +1,17 @@
+/* WordPress-only rules: things the static prototype does not have. Design stays in prototype/style.css. */
+.admin-bar .site-header { top: 32px; }
+@media (max-width: 782px) { .admin-bar .site-header { top: 46px; } }
+
+/* Classic-editor HTML from the migrated articles */
+.prose img { max-width: 100%; height: auto; }
+.prose figure, .prose .wp-caption { max-width: 100%; margin-inline: 0; }
+.prose .wp-caption-text, .prose figcaption { font-size: 0.8125rem; color: var(--gray-500); }
+.prose iframe, .prose video, .prose embed, .prose object { max-width: 100%; }
+.prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.prose td, .prose th { padding: 0.4rem 0.6rem; border: 1px solid var(--gray-200, #e5e3e8); }
+.prose a { overflow-wrap: anywhere; }
+.prose .alignleft { float: left; margin: 0.3rem 1.2rem 0.8rem 0; }
+.prose .alignright { float: right; margin: 0.3rem 0 0.8rem 1.2rem; }
+.prose .aligncenter { display: block; margin-inline: auto; }
+.prose::after { content: ""; display: block; clear: both; }
+.screen-reader-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

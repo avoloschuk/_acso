@@ -2,8 +2,8 @@ name: acso-local
 
 # Three containers, one shared MariaDB with two databases:
 #   db           -> MariaDB 11.4, databases: acso (legacy copy), acso_dev (new site)
-#   wp-legacy    -> old prod copy on http://localhost:8080 (no acso-child mounted)
-#   wp-dev       -> clean WP + acso-child on http://localhost:8081 (development)
+#   wp-legacy    -> old prod copy on http://localhost:8080 (theme acso not mounted)
+#   wp-dev       -> clean WP + theme acso on http://localhost:8081 (development)
 
 services:
   db:
@@ -68,7 +68,7 @@ services:
         define('WP_DEBUG_DISPLAY', false);
     volumes:
       - acso_dev_wp:/var/www/html
-      - ../wp-content/themes/acso-child:/var/www/html/wp-content/themes/acso-child
+      - ../wp-content/themes/acso:/var/www/html/wp-content/themes/acso
 
   wpcli-legacy:
     image: wordpress:cli-php8.4
@@ -104,7 +104,7 @@ services:
       WORDPRESS_DB_NAME: ${MYSQL_DEV_DATABASE:-acso_dev}
     volumes:
       - acso_dev_wp:/var/www/html
-      - ../wp-content/themes/acso-child:/var/www/html/wp-content/themes/acso-child
+      - ../wp-content/themes/acso:/var/www/html/wp-content/themes/acso
     entrypoint: ["wp"]
 
 volumes:
