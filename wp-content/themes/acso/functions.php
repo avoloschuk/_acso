@@ -50,7 +50,7 @@ function acso_enqueue_assets(): void {
 	$scripts = is_front_page() || is_page( 'napriamy' ) || is_category( 'news' )
 		? array( 'util', 'news-mosaic', 'home-hero', 'dir-slider', 'ui-chrome', 'main' )
 		: array( 'util', 'ui-chrome', 'main' );
-	if ( is_category( array( 'news', 'analytics' ) ) ) {
+	if ( is_category( array( 'news', 'analytics' ) ) || acso_is_library() ) {
 		$scripts[] = 'news-archive';
 	}
 	foreach ( $scripts as $name ) {
@@ -66,6 +66,29 @@ function acso_enqueue_assets(): void {
 	}
 }
 add_action( 'wp_enqueue_scripts', 'acso_enqueue_assets' );
+
+/**
+ * Library archive lives at /biblioteka/ without a WP page: the URL is routed to page-biblioteka.php.
+ */
+function acso_is_library(): bool {
+	$path = wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? (string) $_SERVER['REQUEST_URI'] : '', PHP_URL_PATH );
+	return is_string( $path ) && '/biblioteka/' === trailingslashit( $path );
+}
+
+function acso_library_route(): void {
+	if ( ! acso_is_library() ) {
+		return;
+	}
+	global $wp_query;
+	$wp_query->is_404 = false;
+	status_header( 200 );
+}
+add_action( 'template_redirect', 'acso_library_route' );
+
+function acso_library_template( string $template ): string {
+	return acso_is_library() ? get_template_directory() . '/page-biblioteka.php' : $template;
+}
+add_filter( 'template_include', 'acso_library_template' );
 
 /** Mirror prototype body.page--* classes. */
 function acso_body_class( array $classes ): array {
