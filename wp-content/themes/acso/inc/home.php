@@ -99,7 +99,7 @@ function acso_featured_pool(): array {
 		}
 		$pool[] = array(
 			'title'    => html_entity_decode( get_the_title( $post ), ENT_QUOTES, 'UTF-8' ),
-			'date'     => mb_strtolower( (string) get_the_date( 'j F, Y', $post ) ),
+			'date'     => acso_lower( (string) get_the_date( 'j F, Y', $post ) ),
 			'href'     => get_permalink( $post ),
 			'img'      => acso_image_url( $post->ID, 'large' ),
 			'tags'     => implode( ' · ', array_merge( array( 'featured' ), $names ) ),

@@ -24,9 +24,19 @@ function acso_topic( int $post_id ): ?WP_Term {
 	return null;
 }
 
+/** Lowercase Ukrainian dates; some hosts run PHP without mbstring. */
+function acso_lower( string $s ): string {
+	if ( function_exists( 'mb_strtolower' ) ) {
+		return mb_strtolower( $s );
+	}
+	$up  = preg_split( '//u', 'АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ', -1, PREG_SPLIT_NO_EMPTY );
+	$low = preg_split( '//u', 'абвгґдеєжзиіїйклмнопрстуфхцчшщьюя', -1, PREG_SPLIT_NO_EMPTY );
+	return str_replace( $up, $low, $s );
+}
+
 /** "7 листопада 2026": the uk locale capitalises month names. */
 function acso_date(): string {
-	return mb_strtolower( (string) get_the_date( 'j F Y' ) );
+	return acso_lower( (string) get_the_date( 'j F Y' ) );
 }
 
 /** URL of the featured image, else of the first image in the article, else empty. */
