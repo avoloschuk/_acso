@@ -11,7 +11,7 @@ get_header();
 /** Chips shown in the prototype analytics page (slugs of the direction taxonomy). */
 $acso_chip_slugs = array( 'democracy', 'civil-society', 'self-government', 'legislation', 'recovery', 'security' );
 
-$acso_base       = get_category_link( get_category_by_slug( 'analytics' ) );
+$acso_base       = home_url( '/category/analytics/' );
 $acso_direction  = acso_news_direction_param();
 $acso_q          = isset( $_GET['q'] ) ? sanitize_text_field( wp_unslash( $_GET['q'] ) ) : '';
 $acso_directions = array_values( array_filter( acso_directions(), static fn( $t ) => in_array( $t->slug, $acso_chip_slugs, true ) ) );
