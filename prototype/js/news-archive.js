@@ -1,9 +1,10 @@
 /**
  * News archive: live search (from 3 characters, or when cleared), direction chips and
- * pagination without a full page reload. Works on the server-rendered archive;
+ * resource centre select, pagination without a full page reload. Works on the server-rendered archive;
  * without JS the GET form and links still work.
  *
- * Mount: [data-news-search] form, [data-news-results] block, [data-news-chips] (optional).
+ * Mount: [data-news-search] form, [data-news-results] block, [data-news-chips] (optional),
+ * [data-news-center] select (optional, its name is the query parameter).
  */
 (function () {
   'use strict';
@@ -19,15 +20,21 @@
 
     var input = form.querySelector('input[name="q"]');
     var hiddenDirection = form.querySelector('input[name="direction"]');
-    var state = { q: input.value.trim(), direction: hiddenDirection ? hiddenDirection.value : '' };
+    var center = document.querySelector('[data-news-center]');
+    var state = {
+      q: input ? input.value.trim() : '',
+      direction: hiddenDirection ? hiddenDirection.value : '',
+      center: center ? center.value : ''
+    };
     var shownQuery = state.q;
     var timer = null;
 
-    function urlFor(q, direction) {
+    function urlFor() {
       var u = new URL(form.getAttribute('action'), window.location.href);
       u.search = '';
-      if (q) u.searchParams.set('q', q);
-      if (direction) u.searchParams.set('direction', direction);
+      if (state.q) u.searchParams.set('q', state.q);
+      if (state.direction) u.searchParams.set('direction', state.direction);
+      if (center && state.center) u.searchParams.set(center.name, state.center);
       return u;
     }
 
@@ -58,18 +65,28 @@
     }
 
     function refresh(mode) {
-      state.q = input.value.trim();
+      state.q = input ? input.value.trim() : '';
+      state.center = center ? center.value : '';
       if (hiddenDirection) hiddenDirection.value = state.direction;
-      load(urlFor(state.q, state.direction), mode);
+      load(urlFor(), mode);
     }
 
-    input.addEventListener('input', function () {
-      var value = input.value.trim();
-      clearTimeout(timer);
-      if (value === shownQuery) return;
-      if (value.length !== 0 && value.length < MIN_CHARS) return;
-      timer = setTimeout(function () { refresh('replace'); }, DEBOUNCE_MS);
-    });
+    if (input) {
+      input.addEventListener('input', function () {
+        var value = input.value.trim();
+        clearTimeout(timer);
+        if (value === shownQuery) return;
+        if (value.length !== 0 && value.length < MIN_CHARS) return;
+        timer = setTimeout(function () { refresh('replace'); }, DEBOUNCE_MS);
+      });
+    }
+
+    if (center) {
+      center.addEventListener('change', function () {
+        clearTimeout(timer);
+        refresh('push');
+      });
+    }
 
     form.addEventListener('submit', function (event) {
       event.preventDefault();

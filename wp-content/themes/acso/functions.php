@@ -15,6 +15,7 @@ require __DIR__ . '/inc/template-tags.php';
 require __DIR__ . '/inc/customizer.php';
 require __DIR__ . '/inc/home.php';
 require __DIR__ . '/inc/news.php';
+require __DIR__ . '/inc/network.php';
 
 function acso_setup(): void {
 	add_theme_support( 'title-tag' );
@@ -50,7 +51,10 @@ function acso_enqueue_assets(): void {
 	$scripts = is_front_page() || is_page( 'napriamy' ) || is_category( 'news' )
 		? array( 'util', 'news-mosaic', 'home-hero', 'dir-slider', 'ui-chrome', 'main' )
 		: array( 'util', 'ui-chrome', 'main' );
-	if ( is_category( array( 'news', 'analytics' ) ) || acso_is_library() ) {
+	if ( is_page( 'mereja' ) ) {
+		array_splice( $scripts, (int) array_search( 'ui-chrome', $scripts, true ), 0, 'network-map' );
+	}
+	if ( is_category( array( 'news', 'analytics', 'blogs' ) ) || is_page( 'mereja' ) || acso_is_library() ) {
 		$scripts[] = 'news-archive';
 	}
 	foreach ( $scripts as $name ) {
