@@ -16,6 +16,7 @@ require __DIR__ . '/inc/customizer.php';
 require __DIR__ . '/inc/home.php';
 require __DIR__ . '/inc/news.php';
 require __DIR__ . '/inc/network.php';
+require __DIR__ . '/inc/search.php';
 
 function acso_setup(): void {
 	add_theme_support( 'title-tag' );
