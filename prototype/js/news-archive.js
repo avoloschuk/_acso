@@ -1,5 +1,5 @@
 /**
- * News archive: live search (from 3 characters, or when cleared), tag chips and
+ * News archive: live search (from 3 characters, or when cleared), direction chips and
  * pagination without a full page reload. Works on the server-rendered archive;
  * without JS the GET form and links still work.
  *
@@ -18,16 +18,16 @@
     if (!form || !results) return;
 
     var input = form.querySelector('input[name="q"]');
-    var hiddenTag = form.querySelector('input[name="tag"]');
-    var state = { q: input.value.trim(), tag: hiddenTag ? hiddenTag.value : '' };
+    var hiddenDirection = form.querySelector('input[name="direction"]');
+    var state = { q: input.value.trim(), direction: hiddenDirection ? hiddenDirection.value : '' };
     var shownQuery = state.q;
     var timer = null;
 
-    function urlFor(q, tag) {
+    function urlFor(q, direction) {
       var u = new URL(form.getAttribute('action'), window.location.href);
       u.search = '';
       if (q) u.searchParams.set('q', q);
-      if (tag) u.searchParams.set('tag', tag);
+      if (direction) u.searchParams.set('direction', direction);
       return u;
     }
 
@@ -59,8 +59,8 @@
 
     function refresh(mode) {
       state.q = input.value.trim();
-      if (hiddenTag) hiddenTag.value = state.tag;
-      load(urlFor(state.q, state.tag), mode);
+      if (hiddenDirection) hiddenDirection.value = state.direction;
+      load(urlFor(state.q, state.direction), mode);
     }
 
     input.addEventListener('input', function () {
@@ -82,7 +82,7 @@
         var link = event.target.closest('a.chip');
         if (!link) return;
         event.preventDefault();
-        state.tag = new URL(link.href).searchParams.get('tag') || '';
+        state.direction = new URL(link.href).searchParams.get('direction') || '';
         clearTimeout(timer);
         refresh('push');
       });

@@ -1,6 +1,6 @@
 <?php
 /**
- * Archive "Новини Асоціації" (category news): mosaic, tag chips, search, cards.
+ * Archive "Новини Асоціації" (category news): mosaic, direction chips, search, cards.
  *
  * @package acso
  */
@@ -8,10 +8,10 @@
 get_header();
 
 $acso_base = get_category_link( get_category_by_slug( 'news' ) );
-$acso_tag  = isset( $_GET['tag'] ) ? sanitize_title( wp_unslash( $_GET['tag'] ) ) : '';
+$acso_direction = acso_news_direction_param();
 $acso_q    = isset( $_GET['q'] ) ? sanitize_text_field( wp_unslash( $_GET['q'] ) ) : '';
 $acso_news = acso_news_query();
-$acso_tags = acso_news_tags();
+$acso_directions = acso_news_directions();
 
 acso_page_head(
 	__( 'Новини Асоціації', 'acso' ),
@@ -53,17 +53,14 @@ acso_page_head(
 				<svg class="search-field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.5" y2="16.5"></line></svg>
 				<label class="visually-hidden" for="archive-q"><?php esc_html_e( 'Пошук', 'acso' ); ?></label>
 				<input type="search" id="archive-q" name="q" value="<?php echo esc_attr( $acso_q ); ?>" placeholder="<?php esc_attr_e( 'Пошук у новинах…', 'acso' ); ?>" autocomplete="off">
-				<?php if ( $acso_tag ) : ?><input type="hidden" name="tag" value="<?php echo esc_attr( $acso_tag ); ?>"><?php endif; ?>
+				<?php if ( $acso_direction ) : ?><input type="hidden" name="direction" value="<?php echo esc_attr( $acso_direction ); ?>"><?php endif; ?>
 			</form>
-			<?php if ( $acso_tags ) : ?>
-				<div class="chips chips--scroll" role="group" aria-label="<?php esc_attr_e( 'Теги', 'acso' ); ?>" data-news-chips>
-					<span class="chips__label"><?php esc_html_e( 'Теги:', 'acso' ); ?></span>
-					<?php
-					$acso_all_args = array_filter( array( 'q' => $acso_q ) );
-					?>
-					<a class="chip" href="<?php echo esc_url( add_query_arg( $acso_all_args, $acso_base ) ); ?>" aria-pressed="<?php echo '' === $acso_tag ? 'true' : 'false'; ?>"><?php esc_html_e( 'Усі', 'acso' ); ?></a>
-					<?php foreach ( $acso_tags as $acso_chip ) : ?>
-						<a class="chip" href="<?php echo esc_url( add_query_arg( array_filter( array( 'tag' => $acso_chip->slug, 'q' => $acso_q ) ), $acso_base ) ); ?>" aria-pressed="<?php echo $acso_tag === $acso_chip->slug ? 'true' : 'false'; ?>"><?php echo esc_html( $acso_chip->name ); ?></a>
+			<?php if ( $acso_directions ) : ?>
+				<div class="chips chips--scroll" role="group" aria-label="<?php esc_attr_e( 'Тематичні напрями', 'acso' ); ?>" data-news-chips>
+					<span class="chips__label"><?php esc_html_e( 'Напрями:', 'acso' ); ?></span>
+					<a class="chip" href="<?php echo esc_url( add_query_arg( array_filter( array( 'q' => $acso_q ) ), $acso_base ) ); ?>" aria-pressed="<?php echo '' === $acso_direction ? 'true' : 'false'; ?>"><?php esc_html_e( 'Усі', 'acso' ); ?></a>
+					<?php foreach ( $acso_directions as $acso_dir ) : ?>
+						<a class="chip" href="<?php echo esc_url( add_query_arg( array_filter( array( 'direction' => $acso_dir->slug, 'q' => $acso_q ) ), $acso_base ) ); ?>" aria-pressed="<?php echo $acso_direction === $acso_dir->slug ? 'true' : 'false'; ?>"><?php echo esc_html( $acso_dir->name ); ?></a>
 					<?php endforeach; ?>
 				</div>
 			<?php endif; ?>

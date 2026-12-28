@@ -1,6 +1,6 @@
 <?php
 /**
- * News archive ("Новини Асоціації"): category `news`, filters by tag and search.
+ * News archive ("Новини Асоціації"): news posts, filtered by direction and search.
  *
  * @package acso
  */
@@ -37,7 +37,7 @@ function acso_news_topic( WP_Post $post ): object {
 	return (object) array( 'name' => __( 'Новини', 'acso' ) );
 }
 
-/** Query for the news archive, honouring ?tag= and ?q=. */
+/** Query for the news archive, honouring ?direction= and ?q=. */
 function acso_news_query(): WP_Query {
 	$args = array(
 		'post_status'         => 'publish',
@@ -46,10 +46,10 @@ function acso_news_query(): WP_Query {
 		'posts_per_page'      => 12,
 		'paged'               => max( 1, (int) get_query_var( 'paged' ) ),
 	);
-	$tag = isset( $_GET['tag'] ) ? sanitize_title( wp_unslash( $_GET['tag'] ) ) : '';
+	$direction = acso_news_direction_param();
 	$q   = isset( $_GET['q'] ) ? sanitize_text_field( wp_unslash( $_GET['q'] ) ) : '';
-	if ( $tag ) {
-		$args['tag'] = $tag;
+	if ( $direction ) {
+		$args['tax_query'] = array( array( 'taxonomy' => 'direction', 'field' => 'slug', 'terms' => $direction ) );
 	}
 	if ( '' !== $q ) {
 		$args['s'] = $q;
@@ -58,46 +58,12 @@ function acso_news_query(): WP_Query {
 }
 
 /**
- * Most used tags among news posts, for the filter chips.
+ * Thematic directions for the filter chips (taxonomy "direction", ordered by acso_order).
  *
- * @return array<int, object{slug: string, name: string}>
+ * @return WP_Term[]
  */
-function acso_news_tags( int $limit = 8 ): array {
-	$cached = get_transient( 'acso_news_tags' );
-	if ( false !== $cached ) {
-		return $cached;
-	}
-	global $wpdb;
-	$tt_ids = acso_news_categories()['tt_ids'];
-	if ( ! $tt_ids ) {
-		return array();
-	}
-	$in   = implode( ',', array_map( 'intval', $tt_ids ) );
-	$rows = $wpdb->get_results(
-		"SELECT t.slug, t.name, COUNT(*) AS c
-		 FROM {$wpdb->term_relationships} r
-		 INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = r.term_taxonomy_id AND tt.taxonomy = 'post_tag'
-		 INNER JOIN {$wpdb->terms} t ON t.term_id = tt.term_id
-		 WHERE r.object_id IN (
-			SELECT object_id FROM {$wpdb->term_relationships} WHERE term_taxonomy_id IN ({$in})
-		 )
-		 GROUP BY t.term_id
-		 ORDER BY c DESC
-		 LIMIT 80"
-	);
-	$tags = array();
-	foreach ( (array) $rows as $row ) {
-		// Long legacy tags ("Доброчин; залучення …") do not fit a chip.
-		if ( mb_strlen( $row->name ) > 28 ) {
-			continue;
-		}
-		$tags[] = (object) array( 'slug' => $row->slug, 'name' => html_entity_decode( $row->name, ENT_QUOTES, 'UTF-8' ) );
-		if ( count( $tags ) >= $limit ) {
-			break;
-		}
-	}
-	set_transient( 'acso_news_tags', $tags, HOUR_IN_SECONDS );
-	return $tags;
+function acso_news_directions(): array {
+	return acso_directions();
 }
 
 /** Mosaic pool: the five latest news posts that have an image. */
@@ -129,13 +95,13 @@ function acso_news_pool(): array {
 	return $pool;
 }
 
-/** Pagination for the news archive, keeping the active tag and search. */
+/** Pagination for the news archive, keeping the active direction and search. */
 function acso_news_pagination( WP_Query $query ): void {
 	if ( $query->max_num_pages < 2 ) {
 		return;
 	}
 	$args = array_filter( array(
-		'tag' => isset( $_GET['tag'] ) ? sanitize_title( wp_unslash( $_GET['tag'] ) ) : '',
+		'direction' => acso_news_direction_param(),
 		'q'   => isset( $_GET['q'] ) ? sanitize_text_field( wp_unslash( $_GET['q'] ) ) : '',
 	) );
 	$links = paginate_links( array(
@@ -156,4 +122,9 @@ function acso_news_pagination( WP_Query $query ): void {
 		echo '<li>' . wp_kses_post( str_replace( 'page-numbers dots', 'page-numbers is-gap', $link ) ) . '</li>';
 	}
 	echo '</ul></nav>';
+}
+
+/** Active direction slug from ?direction=, sanitised. */
+function acso_news_direction_param(): string {
+	return isset( $_GET['direction'] ) ? sanitize_title( wp_unslash( $_GET['direction'] ) ) : '';
 }
