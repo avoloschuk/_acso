@@ -1,6 +1,6 @@
 <?php
 /**
- * Directions page (prototype/directions.html). Used by the page with slug "directions".
+ * Directions page (prototype/directions.html). Used by the page with slug "napriamy".
  *
  * @package acso
  */

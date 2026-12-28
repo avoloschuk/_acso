@@ -47,7 +47,7 @@ function acso_enqueue_assets(): void {
 	}
 	$prev = array();
 	// Same order as prototype/js/main.js; home modules only on the front page.
-	$scripts = is_front_page() || is_page( 'directions' ) || is_category( 'news' )
+	$scripts = is_front_page() || is_page( 'napriamy' ) || is_category( 'news' )
 		? array( 'util', 'news-mosaic', 'home-hero', 'dir-slider', 'ui-chrome', 'main' )
 		: array( 'util', 'ui-chrome', 'main' );
 	if ( is_category( array( 'news', 'analytics' ) ) || acso_is_library() ) {

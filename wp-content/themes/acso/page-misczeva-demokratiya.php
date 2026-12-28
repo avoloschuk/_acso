@@ -1,6 +1,6 @@
 <?php
 /**
- * Page "Місцева демократія" (slug local-democracy): markup of prototype/democracy.html.
+ * Page "Місцева демократія" (slug misczeva-demokratiya): markup of prototype/democracy.html.
  *
  * Topic tiles link to the legacy explainer pages where they exist, to the success
  * category for "Успішні практики", and to a site search otherwise.
