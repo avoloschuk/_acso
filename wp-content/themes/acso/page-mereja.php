@@ -113,15 +113,26 @@ acso_page_head(
 </section>
 
 <?php
-// Legacy page text (contacts of the centres) is kept below the new layout.
+// Legacy page text (about the network, centre contacts, results), laid out to the width of the cards above.
 while ( have_posts() ) :
 	the_post();
-	$acso_legacy = trim( get_the_content() );
-	if ( '' !== $acso_legacy ) :
+	if ( '' !== trim( get_the_content() ) ) :
+		ob_start();
+		the_content();
+		$acso_html = (string) ob_get_clean();
+		// Display-only clean-up of the legacy markup; the stored content is not changed.
+		$acso_html = (string) preg_replace( '/\s(?:style|align)="[^"]*"/u', '', $acso_html );
+		$acso_html = (string) preg_replace( '#<p>(?:\s|&nbsp;|\x{00A0})*</p>#u', '', $acso_html );
+		$acso_html = (string) preg_replace( '/mailto:(?:%20|%|\s)+/u', 'mailto:', $acso_html );
+		$acso_html = (string) preg_replace( '#<p[^>]*>\s*(?:<span>)?\s*<strong>(?:<span>)?([^<]*?):?\s*(?:</span>)?</strong>\s*(?:</span>)?\s*</p>#u', '<h2>$1</h2>', $acso_html );
+		// Contact cards: the city in <strong> becomes the card title, so drop its trailing punctuation.
+		$acso_html = (string) preg_replace( '#[,:]\s*((?:</span>)?\s*</strong>)#u', '$1', $acso_html );
+		$acso_html = (string) preg_replace( '#(</strong>(?:</span>)?)\s*,#u', '$1', $acso_html );
+		$acso_html = (string) preg_replace( '#(РЕЗУЛЬТАТИ[^<]*</h2>\s*)<ul>#u', '$1<ul class="network-info__results">', $acso_html );
 		?>
 		<section class="section">
-			<div class="container prose">
-				<?php the_content(); ?>
+			<div class="container network-info">
+				<?php echo $acso_html; // phpcs:ignore WordPress.Security.EscapeOutput -- post content already filtered by the_content. ?>
 			</div>
 		</section>
 		<?php
