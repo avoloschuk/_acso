@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "layout": { "contentSize": "46rem", "wideSize": "72rem" },
+    "color": {
+      "custom": false,
+      "defaultPalette": false,
+      "palette": [
+        { "slug": "accent", "name": "Акцент", "color": "#e95029" },
+        { "slug": "dark", "name": "Темний", "color": "#12162a" },
+        { "slug": "gray", "name": "Сірий", "color": "#d3d4d8" },
+        { "slug": "light", "name": "Світлий", "color": "#e5e3e8" },
+        { "slug": "white", "name": "Білий", "color": "#ffffff" }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        { "slug": "e-ukraine", "name": "e-Ukraine", "fontFamily": "'e-Ukraine', sans-serif" }
+      ]
+    }
+  }
+}
