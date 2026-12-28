@@ -24,7 +24,7 @@ $news  = get_category_by_slug( 'news' );
 $feat  = get_category_by_slug( 'featured' );
 $posts = get_posts( array(
 	'post_status'  => 'publish',
-	'category__in' => array( $news->term_id, $feat->term_id ),
+	'category__in' => array( $news->term_id, $feat->term_id, get_category_by_slug( 'analytics' )->term_id ),
 	'numberposts'  => -1,
 ) );
 

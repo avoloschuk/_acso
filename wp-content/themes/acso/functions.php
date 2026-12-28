@@ -50,7 +50,7 @@ function acso_enqueue_assets(): void {
 	$scripts = is_front_page() || is_page( 'napriamy' ) || is_category( 'news' )
 		? array( 'util', 'news-mosaic', 'home-hero', 'dir-slider', 'ui-chrome', 'main' )
 		: array( 'util', 'ui-chrome', 'main' );
-	if ( is_category( 'news' ) ) {
+	if ( is_category( array( 'news', 'analytics' ) ) ) {
 		$scripts[] = 'news-archive';
 	}
 	foreach ( $scripts as $name ) {
