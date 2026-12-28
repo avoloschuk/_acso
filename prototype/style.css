@@ -4378,8 +4378,9 @@ main:has(> .page-head--home) .section-header {
 }
 
 /* News archive — 5-up mosaic (clockwise: bl → tl → center → tr → br) */
+/* Gap under the page banner is twice the gap between mosaic tiles (.news-mosaic__grid gap: 0.35rem). */
 .news-mosaic-section {
-  padding-top: 2.5rem;
+  padding-top: 0.7rem;
 }
 
 .news-mosaic__grid {
