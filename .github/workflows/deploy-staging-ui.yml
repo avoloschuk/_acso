@@ -1,5 +1,6 @@
-# Merge / push to main → bump semver (if needed) → deploy prototype/ to staging /ui/
-name: Deploy staging UI
+# Merge / push to main → bump semver (if needed) → deploy to staging:
+# prototype/ to /ui/ and the acso theme to the preview WordPress.
+name: Deploy staging
 
 on:
   push:
@@ -73,3 +74,18 @@ jobs:
           echo "Deploying VERSION=$(tr -d '[:space:]' < prototype/VERSION)"
           chmod +x scripts/deploy-staging-ui.sh
           ./scripts/deploy-staging-ui.sh
+
+      # Theme files only: database, uploads and server settings are never touched from CI.
+      - name: Deploy acso theme → staging WordPress
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          STAGING_DOCROOT: ${{ secrets.STAGING_DOCROOT }}
+          STAGING_WP_URL: ${{ secrets.STAGING_WP_URL }}
+        run: |
+          set -euo pipefail
+          export SSH_PORT="${SSH_PORT:-22}"
+          chmod +x scripts/deploy-staging-wp.sh scripts/sync-theme-assets.sh
+          ./scripts/deploy-staging-wp.sh --theme-only

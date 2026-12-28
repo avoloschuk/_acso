@@ -1,4 +1,4 @@
-# CI/CD — staging UI
+# CI/CD — staging
 
 ## Gitflow (feedback → staging)
 
@@ -23,6 +23,9 @@ feedback / задача
 | 4 | Review | **Squash and merge** в `main` (заголовок PR = conventional commit) |
 | 5 | CI | bump `prototype/VERSION` + tag `vX.Y.Z` (если feat/fix/…) |
 | 6 | CI | `scripts/deploy-staging-ui.sh` → staging `/ui/` |
+| 7 | CI | `scripts/deploy-staging-wp.sh --theme-only` → тема `acso` у preview-WordPress на staging |
+
+CI оновлює **лише файли теми**. База, uploads, `.htaccess` і сам WordPress з CI не змінюються; вручну: `./scripts/deploy-staging-wp.sh` (`--with-content` перезаписує тестову БД).
 
 Local slash **`/deploy-local`** = тот же скрипт сразу (без мержа; ещё и content-картинки с диска).  
 Gitflow slash **`/deploy-git`** = PR → squash `main` → этот Action.
@@ -43,7 +46,7 @@ Gitflow slash **`/deploy-git`** = PR → squash `main` → этот Action.
 
 ## Production
 
-**Not wired.** Prod stays read-only until cutover. This Action only writes staging `/ui/`.
+**Not wired.** Prod stays read-only until cutover. This Action only writes staging: `/ui/` and the `acso` theme.
 
 ## GitHub repo secrets
 

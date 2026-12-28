@@ -49,7 +49,7 @@ description: "ACSO dev workflow — Git, deploy, hosting split, cutover, WP tool
 ## CI/CD (GitHub Actions → staging only)
 
 ```
-feature/* → commit → PR → merge to main → Action deploys prototype/ → staging /ui/
+feature/* → commit → PR → merge to main → Action deploys prototype/ → staging /ui/ + theme acso → staging WP
 ```
 
 - Workflow: `.github/workflows/deploy-staging-ui.yml` (every **push to `main`**, incl. PR merge).
