@@ -8,7 +8,8 @@
 #
 # Temporary setup: the account runs PHP 7.3 (prod depends on it). Only the staging
 # folder is switched to alt-php84 through .htaccess. That PHP has no gd/mbstring/dom
-# on the web side, so upload images already resized. /ui/ stays public.
+# on the web side, so upload images already resized. The site is public but
+# closed to search engines (noindex).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 THEME_ONLY=0; WITH_CONTENT=0
@@ -44,15 +45,7 @@ if [[ $THEME_ONLY == 0 ]]; then
 trap 'remote "rm -f ~/$CNF" >/dev/null 2>&1 || true; rm -f "$TMP_KEY"' EXIT
 printf '[client]\nuser=%s\npassword="%s"\n' "$STAGING_DB_USER" "$STAGING_DB_PASSWORD" | remote "umask 077; cat > ~/$CNF"
 
-# Basic auth credentials live in secrets/acso.env and are never printed.
-if [[ -z "${STAGING_BASIC_PASSWORD:-}" ]]; then
-  STAGING_BASIC_USER=acso
-  STAGING_BASIC_PASSWORD="$(openssl rand -hex 9)"
-  printf '\nSTAGING_BASIC_USER=%s\nSTAGING_BASIC_PASSWORD=%s\n' "$STAGING_BASIC_USER" "$STAGING_BASIC_PASSWORD" >> "$ROOT/secrets/acso.env"
-fi
-printf '%s\n' "$STAGING_BASIC_PASSWORD" | remote "umask 077; read -r p; printf '%s:%s\n' '$STAGING_BASIC_USER' \"\$(printf '%s' \"\$p\" | openssl passwd -apr1 -stdin)\" > ~/.acso-staging-htpasswd; chmod 644 ~/.acso-staging-htpasswd"
-
-echo "== .htaccess (PHP 8.4, password, noindex)"
+echo "== .htaccess (PHP 8.4, noindex)"
 remote "bash -s" <<REMOTE
 set -euo pipefail
 cd ~/$D
@@ -62,15 +55,6 @@ panel="\$(sed -n '/BEGIN cPanel-generated/,/END cPanel-generated/p' .htaccess)"
 cat > .htaccess <<HT
 AddHandler application/x-httpd-alt-php84___lsphp .php
 Header set X-Robots-Tag "noindex, nofollow"
-
-AuthType Basic
-AuthName "ACSO staging"
-AuthUserFile \$HOME/.acso-staging-htpasswd
-SetEnvIf Request_URI "^/ui(/|\\\$)" ACSO_OPEN
-<RequireAny>
-  Require env ACSO_OPEN
-  Require valid-user
-</RequireAny>
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
