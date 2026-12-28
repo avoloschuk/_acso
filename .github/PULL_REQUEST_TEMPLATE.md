@@ -1,6 +1,6 @@
 ## Type (для semver / squash title)
 
-Выбери **одно** и отредактируй заголовок PR под conventional commit (при Squash merge заголовок = сообщение в `main`):
+Выбери **одно** и отредактируй заголовок PR под conventional commit (при Squash merge заголовок = сообщение в `staging`):
 
 | Тип | Squash title | Версия |
 |-----|--------------|--------|
