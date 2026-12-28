@@ -35,7 +35,7 @@
 
 ## CLI
 
-`tools/bin/{git,gh}` — у PATH (fish/zsh). Не ставити Xcode CLT заради git.
+`git` — системний, з Apple Command Line Tools (`/usr/bin/git`). `gh` — спільний для всієї машини, `~/.local/bin/gh`. У `tools/bin/` лише `github-mcp-server`. Другі копії git/gh не ставити.
 
 ## Мова
 
