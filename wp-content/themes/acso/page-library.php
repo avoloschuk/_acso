@@ -66,8 +66,6 @@ acso_page_head(
 			<?php if ( $acso_library->have_posts() ) : ?>
 				<div class="cards-grid cards-grid--4">
 					<?php
-					$acso_covers = array( '', 'cover--light', 'cover--accent', 'cover--gray' );
-					$acso_i      = 0;
 					while ( $acso_library->have_posts() ) :
 						$acso_library->the_post();
 						$acso_file   = wp_get_attachment_url( get_the_ID() );
@@ -75,17 +73,8 @@ acso_page_head(
 						$acso_dirs   = get_the_terms( get_the_ID(), 'direction' );
 						$acso_topic  = ( $acso_dirs && ! is_wp_error( $acso_dirs ) ) ? $acso_dirs[0]->name : __( 'Бібліотека', 'acso' );
 						$acso_year   = get_the_date( 'Y' );
-						$acso_cover  = $acso_covers[ $acso_i % 4 ];
-						++$acso_i;
 						?>
 						<article class="post-card pub-card">
-							<div class="post-card__media">
-								<div class="cover <?php echo esc_attr( $acso_cover ); ?>" aria-hidden="true">
-									<span class="cover__label"><?php esc_html_e( 'АСН · Бібліотека', 'acso' ); ?></span>
-									<span class="cover__title"><?php echo esc_html( $acso_title ); ?></span>
-									<span class="cover__year"><?php echo esc_html( $acso_year ); ?></span>
-								</div>
-							</div>
 							<div class="post-card__body">
 								<div class="post-card__meta">
 									<span class="topic"><?php echo esc_html( $acso_topic ); ?></span>
