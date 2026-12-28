@@ -43,7 +43,7 @@ $acso_map = get_template_directory() . '/assets/html/ua-map.html';
 		<div class="container">
 			<div class="section-header">
 				<h2 id="home-directions-title"><?php esc_html_e( 'Напрями діяльності', 'acso' ); ?></h2>
-				<a href="<?php echo esc_url( home_url( '/napriamy/' ) ); ?>" class="link-arrow"><?php esc_html_e( 'Усі напрями', 'acso' ); ?> &rarr;</a>
+				<a href="<?php echo esc_url( home_url( '/directions/' ) ); ?>" class="link-arrow"><?php esc_html_e( 'Усі напрями', 'acso' ); ?> &rarr;</a>
 			</div>
 			<?php get_template_part( 'template-parts/directions' ); ?>
 		</div>

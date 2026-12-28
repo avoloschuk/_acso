@@ -1,7 +1,7 @@
 <?php
 /**
  * Library archive "Бібліотека": PDF publications with direction chips, search and download.
- * Served at /biblioteka/ (see acso_is_library() in functions.php). Markup follows prototype/library.html.
+ * Served at /library/ (see acso_is_library() in functions.php). Markup follows prototype/library.html.
  *
  * @package acso
  */
@@ -11,7 +11,7 @@ get_header();
 /** Same six directions the prototype library shows as chips. */
 $acso_chip_slugs = array( 'democracy', 'civil-society', 'self-government', 'legislation', 'recovery', 'security' );
 
-$acso_base       = home_url( '/biblioteka/' );
+$acso_base       = home_url( '/library/' );
 $acso_direction  = acso_news_direction_param();
 $acso_q          = isset( $_GET['q'] ) ? sanitize_text_field( wp_unslash( $_GET['q'] ) ) : '';
 $acso_directions = array_values( array_filter( acso_directions(), static fn( $t ) => in_array( $t->slug, $acso_chip_slugs, true ) ) );

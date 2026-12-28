@@ -47,7 +47,7 @@ function acso_enqueue_assets(): void {
 	}
 	$prev = array();
 	// Same order as prototype/js/main.js; home modules only on the front page.
-	$scripts = is_front_page() || is_page( 'napriamy' ) || is_category( 'news' )
+	$scripts = is_front_page() || is_page( 'directions' ) || is_category( 'news' )
 		? array( 'util', 'news-mosaic', 'home-hero', 'dir-slider', 'ui-chrome', 'main' )
 		: array( 'util', 'ui-chrome', 'main' );
 	if ( is_category( array( 'news', 'analytics' ) ) || acso_is_library() ) {
@@ -68,11 +68,11 @@ function acso_enqueue_assets(): void {
 add_action( 'wp_enqueue_scripts', 'acso_enqueue_assets' );
 
 /**
- * Library archive lives at /biblioteka/ without a WP page: the URL is routed to page-biblioteka.php.
+ * Library archive lives at /library/ without a WP page: the URL is routed to page-library.php.
  */
 function acso_is_library(): bool {
 	$path = wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? (string) $_SERVER['REQUEST_URI'] : '', PHP_URL_PATH );
-	return is_string( $path ) && '/biblioteka/' === trailingslashit( $path );
+	return is_string( $path ) && '/library/' === trailingslashit( $path );
 }
 
 function acso_library_route(): void {
@@ -86,7 +86,7 @@ function acso_library_route(): void {
 add_action( 'template_redirect', 'acso_library_route' );
 
 function acso_library_template( string $template ): string {
-	return acso_is_library() ? get_template_directory() . '/page-biblioteka.php' : $template;
+	return acso_is_library() ? get_template_directory() . '/page-library.php' : $template;
 }
 add_filter( 'template_include', 'acso_library_template' );
 
