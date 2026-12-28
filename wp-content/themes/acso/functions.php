@@ -14,6 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 require __DIR__ . '/inc/template-tags.php';
 require __DIR__ . '/inc/customizer.php';
 require __DIR__ . '/inc/home.php';
+require __DIR__ . '/inc/news.php';
 
 function acso_setup(): void {
 	add_theme_support( 'title-tag' );
@@ -46,7 +47,7 @@ function acso_enqueue_assets(): void {
 	}
 	$prev = array();
 	// Same order as prototype/js/main.js; home modules only on the front page.
-	$scripts = is_front_page() || is_page( 'napriamy' )
+	$scripts = is_front_page() || is_page( 'napriamy' ) || is_category( 'news' )
 		? array( 'util', 'news-mosaic', 'home-hero', 'dir-slider', 'ui-chrome', 'main' )
 		: array( 'util', 'ui-chrome', 'main' );
 	foreach ( $scripts as $name ) {
@@ -54,8 +55,10 @@ function acso_enqueue_assets(): void {
 		wp_enqueue_script( "acso-$name", "$uri/$rel", $prev, acso_asset_version( $rel ), array( 'in_footer' => true ) );
 		$prev = array( "acso-$name" );
 	}
-	if ( is_front_page() ) {
-		$pool = wp_json_encode( acso_featured_pool(), JSON_HEX_TAG | JSON_UNESCAPED_UNICODE );
+	// Mosaic pool: featured picks on the home page, latest news on the news archive.
+	$mosaic_pool = is_front_page() ? acso_featured_pool() : ( is_category( 'news' ) ? acso_news_pool() : null );
+	if ( null !== $mosaic_pool ) {
+		$pool = wp_json_encode( $mosaic_pool, JSON_HEX_TAG | JSON_UNESCAPED_UNICODE );
 		wp_add_inline_script( 'acso-news-mosaic', "window.AcsoData=window.AcsoData||{};window.AcsoData.newsMosaicPool=$pool;", 'before' );
 	}
 }
