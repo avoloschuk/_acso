@@ -73,8 +73,14 @@ acso_page_head(
 						$acso_dirs   = get_the_terms( get_the_ID(), 'direction' );
 						$acso_topic  = ( $acso_dirs && ! is_wp_error( $acso_dirs ) ) ? $acso_dirs[0]->name : __( 'Бібліотека', 'acso' );
 						$acso_year   = get_the_date( 'Y' );
+						$acso_preview = (string) get_post_meta( get_the_ID(), '_acso_preview_url', true );
 						?>
 						<article class="post-card pub-card">
+							<?php if ( $acso_preview ) : ?>
+							<div class="post-card__media">
+								<img src="<?php echo esc_url( $acso_preview ); ?>" alt="" loading="lazy" decoding="async">
+							</div>
+							<?php endif; ?>
 							<div class="post-card__body">
 								<div class="post-card__meta">
 									<span class="topic"><?php echo esc_html( $acso_topic ); ?></span>
