@@ -29,5 +29,5 @@ Adhoc заливка **с локального диска**. Не через Git
 
 ## Not this skill
 
-- PR → merge `main` → Actions: use **`/deploy-git`**
+- PR → merge `staging` → Actions: use **`/deploy-git`**
 - One-time CI secrets: `./scripts/gh-set-deploy-secrets.sh` (docs `scripts/CI-CD.md`)
