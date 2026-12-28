@@ -7,7 +7,8 @@
  * visible text in post meta _acso_search_text and searched instead.
  */
 
-const ACSO_SEARCH_META = '_acso_search_text';
+const ACSO_SEARCH_META  = '_acso_search_text';
+const ACSO_SEARCH_TYPES = array( 'post', 'attachment' ); // Library PDFs are attachments.
 
 /** Elements whose content is never shown as text. */
 const ACSO_SEARCH_SKIP_TAGS = array( 'script', 'style', 'noscript', 'template', 'iframe', 'object', 'svg', 'textarea', 'select' );
@@ -62,7 +63,7 @@ function acso_plain_text( string $html ): string {
 
 /** Keep the plain-text copy in sync when a post is saved. */
 function acso_search_store_text( int $post_id, WP_Post $post ): void {
-	if ( 'post' !== $post->post_type || wp_is_post_revision( $post_id ) ) {
+	if ( ! in_array( $post->post_type, ACSO_SEARCH_TYPES, true ) || wp_is_post_revision( $post_id ) ) {
 		return;
 	}
 	update_post_meta( $post_id, ACSO_SEARCH_META, acso_plain_text( $post->post_content ) );
@@ -73,7 +74,7 @@ add_action( 'save_post', 'acso_search_store_text', 20, 2 );
 function acso_search_backfill(): int {
 	$ids = get_posts(
 		array(
-			'post_type'      => 'post',
+			'post_type'      => ACSO_SEARCH_TYPES,
 			'post_status'    => 'any',
 			'posts_per_page' => -1,
 			'fields'         => 'ids',
@@ -90,8 +91,9 @@ function acso_search_backfill(): int {
 }
 
 /**
- * Replace the default search clause: every word must appear in the title,
- * the excerpt or the visible body text. Substring match, not whole words.
+ * Replace the default search clause: every word must appear in the title, the excerpt,
+ * the visible body text or the name of an assigned term (category, tag, direction,
+ * resource centre). Substring match, not whole words.
  */
 function acso_search_clause( string $search, WP_Query $query ): string {
 	$s = trim( (string) $query->get( 's' ) );
@@ -104,10 +106,11 @@ function acso_search_clause( string $search, WP_Query $query ): string {
 	foreach ( $words as $word ) {
 		$like  = '%' . $wpdb->esc_like( $word ) . '%';
 		$parts[] = $wpdb->prepare(
-			"({$wpdb->posts}.post_title LIKE %s OR {$wpdb->posts}.post_excerpt LIKE %s OR {$wpdb->posts}.ID IN (SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value LIKE %s))",
+			"({$wpdb->posts}.post_title LIKE %s OR {$wpdb->posts}.post_excerpt LIKE %s OR {$wpdb->posts}.ID IN (SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value LIKE %s) OR {$wpdb->posts}.ID IN (SELECT tr.object_id FROM {$wpdb->term_relationships} tr INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id INNER JOIN {$wpdb->terms} t ON t.term_id = tt.term_id WHERE t.name LIKE %s))",
 			$like,
 			$like,
 			ACSO_SEARCH_META,
+			$like,
 			$like
 		);
 	}
