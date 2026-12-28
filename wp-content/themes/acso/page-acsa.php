@@ -192,16 +192,33 @@ $acso_img = get_template_directory_uri() . '/assets/img';
         <section class="section bg-light" id="reports">
             <div class="container">
                 <div class="section-header"><h2>Річні звіти</h2></div>
+                <?php
+                $acso_reports = array(
+                    array( "2025", "2026/04/asocziacziya-richnyj-2025.pdf", "Річний звіт 2025" ),
+                    array( "2021", "2022/08/richnyj-zvit-logo-gromadska-inicziatyva-luganshhyny-2021.pdf", "Річний звіт 2021 (партнерський)" ),
+                    array( "2013–2014", "2015/01/Zvit_OSIST-2013-2014.pdf", "Звіт ОСІСТ 2013–2014" ),
+                    array( "2012", "2011/05/Richniy_zvit_2012_OSIST.pdf", "Річний звіт 2012 (ОСІСТ)" ),
+                );
+                $acso_uploads = wp_get_upload_dir();
+                ?>
                 <div class="cards-grid">
-                    <a class="file-card" href="#" download><span class="file-card__icon">PDF</span><span><span class="file-card__name">Річний звіт 2026</span><span class="file-card__size">PDF</span></span><span class="file-card__action"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></span></a>
-                    <a class="file-card" href="#" download><span class="file-card__icon">PDF</span><span><span class="file-card__name">Річний звіт 2025</span><span class="file-card__size">PDF</span></span><span class="file-card__action"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></span></a>
-                    <a class="file-card" href="#" download><span class="file-card__icon">PDF</span><span><span class="file-card__name">Річний звіт 2024</span><span class="file-card__size">PDF</span></span><span class="file-card__action"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></span></a>
-                    <a class="file-card" href="#" download><span class="file-card__icon">PDF</span><span><span class="file-card__name">Річний звіт 2023</span><span class="file-card__size">PDF</span></span><span class="file-card__action"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></span></a>
-                    <a class="file-card" href="#" download><span class="file-card__icon">PDF</span><span><span class="file-card__name">Річний звіт 2022</span><span class="file-card__size">PDF</span></span><span class="file-card__action"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></span></a>
-                    <a class="file-card" href="#" download><span class="file-card__icon">PDF</span><span><span class="file-card__name">Річний звіт 2021</span><span class="file-card__size">PDF</span></span><span class="file-card__action"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></span></a>
-                    <a class="file-card" href="#" download><span class="file-card__icon">PDF</span><span><span class="file-card__name">Річний звіт 2020</span><span class="file-card__size">PDF</span></span><span class="file-card__action"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></span></a>
-                    <a class="file-card" href="#" download><span class="file-card__icon">PDF</span><span><span class="file-card__name">Річний звіт 2019</span><span class="file-card__size">PDF</span></span><span class="file-card__action"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></span></a>
-                    <a class="file-card" href="#" download><span class="file-card__icon">PDF</span><span><span class="file-card__name">Річний звіт 2018</span><span class="file-card__size">PDF</span></span><span class="file-card__action"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></span></a>
+                    <?php foreach ( $acso_reports as $acso_report ) :
+                        $acso_path = wp_normalize_path( $acso_uploads["basedir"] . "/" . $acso_report[1] );
+                        if ( ! is_readable( $acso_path ) ) {
+                            continue;
+                        }
+                        $acso_url  = $acso_uploads["baseurl"] . "/" . $acso_report[1];
+                        $acso_size = round( filesize( $acso_path ) / 1048576, 1 );
+                    ?>
+                    <a class="file-card" href="<?php echo esc_url( $acso_url ); ?>" download>
+                        <span class="file-card__icon">PDF</span>
+                        <span>
+                            <span class="file-card__name"><?php echo esc_html( $acso_report[2] ); ?></span>
+                            <span class="file-card__size"><?php echo esc_html( $acso_report[0] . " · " . $acso_size . " МБ" ); ?></span>
+                        </span>
+                        <span class="file-card__action"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></span>
+                    </a>
+                    <?php endforeach; ?>
                 </div>
             </div>
         </section>
