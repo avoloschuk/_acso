@@ -105,7 +105,7 @@ function acso_news_pagination( WP_Query $query ): void {
 		'q'   => isset( $_GET['q'] ) ? sanitize_text_field( wp_unslash( $_GET['q'] ) ) : '',
 	) );
 	$links = paginate_links( array(
-		'base'      => str_replace( 999999999, '%#%', esc_url( get_pagenum_link( 999999999 ) ) ),
+		'base'      => acso_is_library() ? home_url( '/library/?paged=%#%' ) : str_replace( 999999999, '%#%', esc_url( get_pagenum_link( 999999999 ) ) ),
 		'format'    => '',
 		'current'   => max( 1, (int) get_query_var( 'paged' ) ),
 		'total'     => $query->max_num_pages,
