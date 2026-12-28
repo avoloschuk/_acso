@@ -4661,3 +4661,12 @@ main:has(> .page-head--home) .section-header {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* Partner logos (SVG from partner sites); text fallback is the link label. */
+.partner-tile__logo img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  max-height: 3.5rem;
+  margin: 0 auto;
+}

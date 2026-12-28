@@ -19,6 +19,8 @@ cp "$SRC/img/"head-*.jpg "$SRC/img/hero-home.jpg" "$OUT/img/"
 mkdir -p "$OUT/img/team" "$OUT/img/board"
 cp "$SRC/img/team/"*.jpg "$OUT/img/team/" 2>/dev/null || true
 cp "$SRC/img/board/"*.jpg "$OUT/img/board/" 2>/dev/null || true
+mkdir -p "$OUT/img/partners"
+cp "$SRC/img/partners/"*.svg "$OUT/img/partners/" 2>/dev/null || true
 
 # UA map (SVG + centre markers) as it is in the prototype home page.
 awk '/<div class="ua-map">/{f=1} f{print} f&&/ua-map__legend/{getline; print; exit}' "$SRC/index.html" > "$OUT/html/ua-map.html"
