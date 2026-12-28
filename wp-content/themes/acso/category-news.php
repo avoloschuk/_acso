@@ -49,14 +49,14 @@ acso_page_head(
 <section class="section section--tight">
 	<div class="container">
 		<div class="archive-toolbar">
-			<form class="search-field" id="news-search" role="search" method="get" action="<?php echo esc_url( $acso_base ); ?>">
+			<form class="search-field" id="news-search" role="search" method="get" action="<?php echo esc_url( $acso_base ); ?>" data-news-search>
 				<svg class="search-field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.5" y2="16.5"></line></svg>
 				<label class="visually-hidden" for="archive-q"><?php esc_html_e( 'Пошук', 'acso' ); ?></label>
 				<input type="search" id="archive-q" name="q" value="<?php echo esc_attr( $acso_q ); ?>" placeholder="<?php esc_attr_e( 'Пошук у новинах…', 'acso' ); ?>" autocomplete="off">
 				<?php if ( $acso_tag ) : ?><input type="hidden" name="tag" value="<?php echo esc_attr( $acso_tag ); ?>"><?php endif; ?>
 			</form>
 			<?php if ( $acso_tags ) : ?>
-				<div class="chips chips--scroll" role="group" aria-label="<?php esc_attr_e( 'Теги', 'acso' ); ?>">
+				<div class="chips chips--scroll" role="group" aria-label="<?php esc_attr_e( 'Теги', 'acso' ); ?>" data-news-chips>
 					<span class="chips__label"><?php esc_html_e( 'Теги:', 'acso' ); ?></span>
 					<?php
 					$acso_all_args = array_filter( array( 'q' => $acso_q ) );
@@ -69,6 +69,7 @@ acso_page_head(
 			<?php endif; ?>
 		</div>
 
+		<div data-news-results>
 		<div class="archive-meta"><span><?php esc_html_e( 'Знайдено матеріалів:', 'acso' ); ?> <strong><?php echo esc_html( number_format_i18n( $acso_news->found_posts ) ); ?></strong></span></div>
 
 		<?php if ( $acso_news->have_posts() ) : ?>
@@ -89,6 +90,7 @@ acso_page_head(
 		<?php endif; ?>
 
 		<?php acso_news_pagination( $acso_news ); ?>
+		</div>
 	</div>
 </section>
 

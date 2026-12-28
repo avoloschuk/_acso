@@ -50,6 +50,9 @@ function acso_enqueue_assets(): void {
 	$scripts = is_front_page() || is_page( 'napriamy' ) || is_category( 'news' )
 		? array( 'util', 'news-mosaic', 'home-hero', 'dir-slider', 'ui-chrome', 'main' )
 		: array( 'util', 'ui-chrome', 'main' );
+	if ( is_category( 'news' ) ) {
+		$scripts[] = 'news-archive';
+	}
 	foreach ( $scripts as $name ) {
 		$rel = "assets/js/$name.js";
 		wp_enqueue_script( "acso-$name", "$uri/$rel", $prev, acso_asset_version( $rel ), array( 'in_footer' => true ) );

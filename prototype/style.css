@@ -1681,8 +1681,14 @@ h3 { font-size: var(--text-h3); }
 @media (min-width: 992px) {
   .archive-toolbar {
     grid-template-columns: minmax(16rem, 22rem) 1fr;
-    align-items: start;
+    align-items: center;
   }
+}
+
+/* Results dim while a live search or tag change is loading. */
+[data-news-results].is-loading {
+  opacity: 0.5;
+  transition: opacity 0.15s ease;
 }
 
 .search-field {
