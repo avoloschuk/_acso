@@ -2,16 +2,16 @@
 
 ## CLI (portable, no Homebrew)
 
-Already in `tools/bin/` (on PATH via fish/zsh config):
+`git` comes from Apple Command Line Tools (`/usr/bin/git`). `gh` is machine-wide in `~/.local/bin/` (on PATH via fish/zsh config); `github-mcp-server` is in `tools/bin/`:
 
 | Binary | Role |
 |--------|------|
-| `git` | commits, push, branches |
+| `git` | commits, push, branches (system) |
 | `gh` | PRs, Actions, secrets, auth |
 | `github-mcp-server` | official MCP server (stdio) |
 
 ```bash
-export PATH="/Users/avolo/Documents/Projects/_acso/tools/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 git --version
 gh --version
 gh auth status

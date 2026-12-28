@@ -5,10 +5,10 @@
  * @package acso
  */
 
-$acso_topic = acso_topic( get_the_ID() );
+$acso_topic = $args['topic'] ?? acso_topic( get_the_ID() );
 $acso_image = acso_card_image( get_the_ID() );
 ?>
-<article class="post-card">
+<article class="post-card<?php echo empty( $args['tile'] ) ? '' : ' post-card--tile'; ?>">
 	<div class="post-card__media">
 		<?php if ( $acso_image ) : ?>
 			<?php echo wp_kses_post( $acso_image ); ?>

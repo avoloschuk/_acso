@@ -29,6 +29,7 @@ wp-content/themes/acso/assets/css/main.css
 wp-content/themes/acso/assets/js/
 wp-content/themes/acso/assets/fonts/
 wp-content/themes/acso/assets/img/
+wp-content/themes/acso/assets/html/
 
 # Legacy path; suite lives in qa-automation/ (artifacts/node_modules ignored there)
 _qa/

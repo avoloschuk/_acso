@@ -3,7 +3,7 @@
 # Never echo the token.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-export PATH="$ROOT/tools/bin:$PATH"
+export PATH="$ROOT/tools/bin:$HOME/.local/bin:$PATH"
 
 if [[ -f "$ROOT/secrets/acso.env" ]]; then
   set -a

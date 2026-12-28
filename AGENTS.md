@@ -42,7 +42,7 @@ Workflow (Git, deploy, cutover): `acso-development-workflow`.
 
 - **GitHub:** сервер `github` → `scripts/mcp-github-wrapper.sh` (+ `tools/bin/github-mcp-server`). Токен: `gh auth` або `GITHUB_PERSONAL_ACCESS_TOKEN` у `secrets/acso.env`. Див. `scripts/GITHUB-MCP.md`.
 - **cPanel:** опційно в `.agents/mcp_config.example.json` (`cpanel-acso`). На shared Hostpro часто `apitokens` off. Див. `scripts/MCP-CPANEL.md`.
-- CLI: `tools/bin/{git,gh}` — у PATH (fish/zsh).
+- CLI: `git` — системний (Apple Command Line Tools); `gh` — `~/.local/bin/gh` (спільний для всієї машини).
 
 ## Мова
 
