@@ -2351,10 +2351,12 @@ a.topic:hover {
   background-color: var(--gray-200);
 }
 
+/* contain: posters keep their full frame on the article page too (cover cut their titles). */
 .article-cover img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  background-color: var(--gray-200);
 }
 
 .prose {
