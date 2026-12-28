@@ -1,4 +1,4 @@
-# CI/CD — staging
+# CI/CD — staging and production
 
 ## Gitflow (feedback → staging)
 
@@ -46,7 +46,7 @@ Gitflow slash **`/deploy-git`** = PR → squash `main` → этот Action.
 
 ## Production
 
-**Not wired.** Prod stays read-only until cutover. This Action only writes staging: `/ui/` and the `acso` theme.
+**Placeholder.** Гілка `main` запускає job `production` з текстом-заглушкою. Коли буде новий хостинг: прописати деплой у цей job, environment `production` з власними secrets (`NEW_HOST_*`) і окремими правилами (наприклад, required reviewers).
 
 ## GitHub repo secrets
 

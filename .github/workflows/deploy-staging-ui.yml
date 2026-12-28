@@ -1,28 +1,29 @@
-# Merge / push to main → bump semver (if needed) → deploy to staging:
-# prototype/ to /ui/ and the acso theme to the preview WordPress.
-name: Deploy staging
+# Push to staging → bump semver (if needed) → deploy to staging:
+#   prototype/ → staging /ui/, and the acso theme → staging WordPress.
+# Push to main → production placeholder. New hosting is not ordered yet, nothing is deployed.
+name: Deploy
 
 on:
   push:
-    branches: [main]
+    branches: [staging, main]
   workflow_dispatch:
 
 concurrency:
-  group: deploy-staging-ui
+  group: deploy-${{ github.ref_name }}
   cancel-in-progress: true
 
-# Skip re-entry from chore(release) bump commits
 permissions:
   contents: write
 
 jobs:
-  version-and-deploy:
-    # Avoid loop when bot pushes chore(release) bump commit
+  staging:
+    # Only the staging branch; skip the bump commit this job pushes itself
     if: >-
-      github.event_name == 'workflow_dispatch' ||
+      github.ref == 'refs/heads/staging' &&
       !contains(github.event.head_commit.message, 'chore(release):')
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    environment: staging
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -52,7 +53,7 @@ jobs:
           git add prototype/VERSION
           git commit -m "chore(release): v${NEW}"
           git tag "v${NEW}"
-          git push origin HEAD:main
+          git push origin HEAD:staging
           git push origin "v${NEW}"
 
       - name: Deploy prototype → staging /ui
@@ -89,3 +90,15 @@ jobs:
           export SSH_PORT="${SSH_PORT:-22}"
           chmod +x scripts/deploy-staging-wp.sh scripts/sync-theme-assets.sh
           ./scripts/deploy-staging-wp.sh --theme-only
+
+  production:
+    # PLACEHOLDER. Wire the new hosting here when it exists (see scripts/CI-CD.md).
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    steps:
+      - name: Production is not wired yet
+        run: |
+          echo "main is the production branch. The new hosting is not ordered yet, so nothing is deployed."
+          echo "samoorg.com.ua stays read-only until cutover."
