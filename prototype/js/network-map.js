@@ -12,6 +12,7 @@
     var items = Array.from(root.querySelectorAll('[data-center-item]'));
     var name = root.querySelector('[data-center-name]');
     var region = root.querySelector('[data-center-region]');
+    var link = root.querySelector('[data-center-link]');
 
     function select(slug, scroll) {
       markers.forEach(function (m) {
@@ -23,6 +24,7 @@
         if (on && name && region) {
           name.textContent = b.dataset.name;
           region.textContent = b.dataset.region;
+          if (link && link.dataset.base) link.href = link.dataset.base + '?center=' + encodeURIComponent(slug);
           if (scroll) b.scrollIntoView({ block: 'nearest' });
         }
       });

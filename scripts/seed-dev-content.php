@@ -18,7 +18,7 @@ foreach ( $data as $i => $d ) {
 	if ( ! get_term_meta( $id, 'acso_image_id', true ) && file_exists( $file ) ) {
 		$tmp = wp_tempnam( basename( $file ) );
 		copy( $file, $tmp );
-		$att = media_handle_sideload( array( 'name' => 'napriam-' . basename( $file ), 'tmp_name' => $tmp ), 0 );
+		$att = media_handle_sideload( array( 'name' => 'direction-' . basename( $file ), 'tmp_name' => $tmp ), 0 );
 		if ( ! is_wp_error( $att ) ) {
 			update_term_meta( $id, 'acso_image_id', $att );
 		}
@@ -27,20 +27,20 @@ foreach ( $data as $i => $d ) {
 
 /* Menus: header as in the prototype; footer is the full site map. */
 $header = array(
-	array( 'Про нас', '/acsa/' ),
+	array( 'Про нас', '/about/' ),
 	array( 'Новини Асоціації', '/category/news/' ),
-	array( 'Місцева демократія', '/misczeva-demokratiya/' ),
-	array( 'Аналітика', '/category/analytics/', 'Бібліотека', '/pomoshh-aktivistam/' ),
+	array( 'Місцева демократія', '/local-democracy/' ),
+	array( 'Аналітика', '/category/analytics/', 'Бібліотека', '/library/' ),
 	array( 'Мережа РЦ', '/mereja/' ),
 	array( 'Блог партнерів', '/category/blogs/' ),
 );
 $footer = array(
 	array( 'Головна', '/' ),
-	array( 'Про нас', '/acsa/' ),
+	array( 'Про нас', '/about/' ),
 	array( 'Новини Асоціації', '/category/news/' ),
-	array( 'Місцева демократія', '/misczeva-demokratiya/' ),
+	array( 'Місцева демократія', '/local-democracy/' ),
 	array( 'Аналітика', '/category/analytics/' ),
-	array( 'Бібліотека', '/pomoshh-aktivistam/' ),
+	array( 'Бібліотека', '/library/' ),
 	array( 'Мережа ресурсних центрів', '/mereja/' ),
 	array( 'Блог партнерів', '/category/blogs/' ),
 	array( 'Пошук', '/?s=' ),
@@ -66,8 +66,8 @@ foreach ( array( 'primary' => array( 'Головне меню', $header ), 'foot
 set_theme_mod( 'nav_menu_locations', $locations );
 
 /* Directions page. Pages have no excerpt box by default, the text is stored as the excerpt. */
-if ( ! get_page_by_path( 'napriamy' ) ) {
-	wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'napriamy', 'post_title' => 'Напрями діяльності', 'post_excerpt' => 'Тематичні напрями, за якими Асоціація досліджує, навчає і підтримує громади.' ) );
+if ( ! get_page_by_path( 'directions' ) ) {
+	wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'directions', 'post_title' => 'Напрями діяльності', 'post_excerpt' => 'Тематичні напрями, за якими Асоціація досліджує, навчає і підтримує громади.' ) );
 }
 
 /* Placeholder footer texts from the prototype, to be replaced by the customer's real ones. */

@@ -1,6 +1,7 @@
 <?php
 /**
  * Prototype article.post-card.
+ * Optional args: topic (object with name), tile (bool), center (resource centre name, adds the author line).
  *
  * @package acso
  */
@@ -23,5 +24,8 @@ $acso_image = acso_card_image( get_the_ID() );
 		</div>
 		<h3 class="post-card__title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
 		<p class="post-card__excerpt"><?php echo esc_html( wp_trim_words( get_the_excerpt(), 22, '…' ) ); ?></p>
+		<?php if ( ! empty( $args['center'] ) ) : ?>
+			<p class="post-card__author"><strong><?php echo esc_html( __( 'Ресурсний центр', 'acso' ) . ' · ' . $args['center'] ); ?></strong></p>
+		<?php endif; ?>
 	</div>
 </article>

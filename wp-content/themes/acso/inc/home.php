@@ -11,7 +11,7 @@ declare(strict_types=1);
 function acso_register_directions(): void {
 	register_taxonomy(
 		'direction',
-		array( 'post' ),
+		array( 'post', 'attachment' ),
 		array(
 			'labels'            => array(
 				'name'          => __( 'Напрями', 'acso' ),
