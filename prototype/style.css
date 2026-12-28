@@ -1672,17 +1672,15 @@ h3 { font-size: var(--text-h3); }
 }
 
 /* Archive toolbar: search + topic filters */
+/* Search on top, tag chips below it, both left-aligned; chips wrap across the full width. */
 .archive-toolbar {
   display: grid;
   gap: 1rem;
   margin-bottom: 2rem;
 }
 
-@media (min-width: 992px) {
-  .archive-toolbar {
-    grid-template-columns: minmax(16rem, 22rem) 1fr;
-    align-items: center;
-  }
+.archive-toolbar .search-field {
+  max-width: 22rem;
 }
 
 /* Results dim while a live search or tag change is loading. */
