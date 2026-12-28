@@ -5,13 +5,17 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SRC="$ROOT/prototype"
 OUT="$ROOT/wp-content/themes/acso/assets"
-mkdir -p "$OUT/"{css,js,fonts,img}
+mkdir -p "$OUT/"{css,js,fonts,img,html}
 
 # CSS moves to assets/css/, so relative URLs are rewritten.
 sed -e "s|url('fonts/|url('../fonts/|g" -e "s|url('hero_bg.png')|url('../img/hero_bg.png')|g" \
   "$SRC/style.css" > "$OUT/css/main.css"
-cp "$SRC/js/util.js" "$SRC/js/ui-chrome.js" "$SRC/js/main.js" "$OUT/js/"
+cp "$SRC/js/util.js" "$SRC/js/news-mosaic.js" "$SRC/js/home-hero.js" "$SRC/js/dir-slider.js" \
+  "$SRC/js/ui-chrome.js" "$SRC/js/main.js" "$OUT/js/"
 cp "$SRC/fonts/"*.woff2 "$SRC/fonts/"*.otf "$OUT/fonts/"
 cp "$SRC/logo_mark.png" "$SRC/logo_mark_white.png" "$SRC/hero_bg.png" "$OUT/img/"
-cp "$SRC/img/"head-*.jpg "$OUT/img/"
+cp "$SRC/img/"head-*.jpg "$SRC/img/hero-home.jpg" "$OUT/img/"
+
+# UA map (SVG + centre markers) as it is in the prototype home page.
+awk '/<div class="ua-map">/{f=1} f{print} f&&/ua-map__legend/{getline; print; exit}' "$SRC/index.html" > "$OUT/html/ua-map.html"
 echo "Synced prototype → wp-content/themes/acso/assets"

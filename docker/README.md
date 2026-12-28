@@ -65,3 +65,12 @@ docker compose --project-directory docker -f docker/docker-compose.yml down
 
 - `docker/.env` — локальні паролі
 - томи Docker / ядро WP / `wp-config.php`
+
+## Головна на :8081
+
+Після клону або зміни `prototype/`:
+
+```bash
+./scripts/sync-theme-assets.sh
+./scripts/seed-dev-content.sh   # напрями, меню, тексти футера (повторний запуск перестворює меню)
+```

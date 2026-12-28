@@ -29,6 +29,15 @@ function acso_date(): string {
 	return mb_strtolower( (string) get_the_date( 'j F Y' ) );
 }
 
+/** URL of the featured image, else of the first image in the article, else empty. */
+function acso_image_url( int $post_id, string $size = 'medium_large' ): string {
+	$url = (string) get_the_post_thumbnail_url( $post_id, $size );
+	if ( $url ) {
+		return $url;
+	}
+	return preg_match( '/<img[^>]+src=["\']([^"\']+)["\']/i', (string) get_post_field( 'post_content', $post_id ), $m ) ? $m[1] : '';
+}
+
 /** Featured image, else the first image in the article, else empty. */
 function acso_card_image( int $post_id ): string {
 	if ( has_post_thumbnail( $post_id ) ) {

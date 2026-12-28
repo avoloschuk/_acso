@@ -13,6 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require __DIR__ . '/inc/template-tags.php';
 require __DIR__ . '/inc/customizer.php';
+require __DIR__ . '/inc/home.php';
 
 function acso_setup(): void {
 	add_theme_support( 'title-tag' );
@@ -44,11 +45,18 @@ function acso_enqueue_assets(): void {
 		$prev = array( "acso-$name" );
 	}
 	$prev = array();
-	// Same order as prototype/js/main.js. Modules for home, directions and map join with their templates.
-	foreach ( array( 'util', 'ui-chrome', 'main' ) as $name ) {
+	// Same order as prototype/js/main.js; home modules only on the front page.
+	$scripts = is_front_page() || is_page( 'napriamy' )
+		? array( 'util', 'news-mosaic', 'home-hero', 'dir-slider', 'ui-chrome', 'main' )
+		: array( 'util', 'ui-chrome', 'main' );
+	foreach ( $scripts as $name ) {
 		$rel = "assets/js/$name.js";
 		wp_enqueue_script( "acso-$name", "$uri/$rel", $prev, acso_asset_version( $rel ), array( 'in_footer' => true ) );
 		$prev = array( "acso-$name" );
+	}
+	if ( is_front_page() ) {
+		$pool = wp_json_encode( acso_featured_pool(), JSON_HEX_TAG | JSON_UNESCAPED_UNICODE );
+		wp_add_inline_script( 'acso-news-mosaic', "window.AcsoData=window.AcsoData||{};window.AcsoData.newsMosaicPool=$pool;", 'before' );
 	}
 }
 add_action( 'wp_enqueue_scripts', 'acso_enqueue_assets' );
@@ -56,7 +64,9 @@ add_action( 'wp_enqueue_scripts', 'acso_enqueue_assets' );
 /** Mirror prototype body.page--* classes. */
 function acso_body_class( array $classes ): array {
 	$classes[] = 'page';
-	if ( is_search() ) {
+	if ( is_front_page() ) {
+		$classes[] = 'page--home';
+	} elseif ( is_search() ) {
 		$classes[] = 'page--search';
 	} elseif ( is_singular( 'post' ) ) {
 		$classes[] = 'page--news-single';
