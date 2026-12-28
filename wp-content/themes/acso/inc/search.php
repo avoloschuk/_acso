@@ -9,12 +9,54 @@
 
 const ACSO_SEARCH_META = '_acso_search_text';
 
-/** Visible text of an HTML body: tags, scripts, shortcodes and attributes removed. */
+/** Elements whose content is never shown as text. */
+const ACSO_SEARCH_SKIP_TAGS = array( 'script', 'style', 'noscript', 'template', 'iframe', 'object', 'svg', 'textarea', 'select' );
+const ACSO_SEARCH_VOID_TAGS = array( 'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr' );
+
+/**
+ * Visible text of an HTML body. Plain tag scan (no DOM extension on the web side):
+ * comments, script/style-like blocks and elements hidden with the hidden attribute,
+ * display:none or visibility:hidden are dropped together with their content.
+ * Link and other inline text is kept.
+ */
 function acso_plain_text( string $html ): string {
-	$html = strip_shortcodes( $html );
-	$html = preg_replace( '~<(script|style)\b[^>]*>.*?</\1>~is', ' ', $html );
-	$html = preg_replace( '~<[^>]+>~', ' ', $html );
-	$text = html_entity_decode( (string) $html, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	$html   = strip_shortcodes( $html );
+	$html   = preg_replace( '~<!--.*?-->~s', ' ', $html );
+	$parts  = preg_split( '~(<[^>]+>)~', $html, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY );
+	$out    = '';
+	$skip   = null; // Tag name of the element being skipped.
+	$depth  = 0;
+	foreach ( $parts as $part ) {
+		if ( '<' !== $part[0] || ! preg_match( '~^<(/?)([a-zA-Z][a-zA-Z0-9-]*)~', $part, $m ) ) {
+			if ( null === $skip ) {
+				$out .= $part;
+			}
+			continue;
+		}
+		$closing = '/' === $m[1];
+		$name    = strtolower( $m[2] );
+		if ( null !== $skip ) {
+			if ( $name === $skip ) {
+				$depth += $closing ? -1 : 1;
+				if ( 0 === $depth ) {
+					$skip = null;
+				}
+			}
+			continue;
+		}
+		if ( ! $closing && ! in_array( $name, ACSO_SEARCH_VOID_TAGS, true ) ) {
+			$hidden = in_array( $name, ACSO_SEARCH_SKIP_TAGS, true )
+				|| preg_match( '~\shidden(\s|=|/|>)~i', $part )
+				|| preg_match( '~style\s*=\s*["\'][^"\']*(display\s*:\s*none|visibility\s*:\s*hidden)~i', $part );
+			if ( $hidden && '/>' !== substr( $part, -2 ) ) {
+				$skip  = $name;
+				$depth = 1;
+				continue;
+			}
+		}
+		$out .= ' ';
+	}
+	$text = html_entity_decode( $out, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
 	return trim( preg_replace( '~\s+~u', ' ', $text ) );
 }
 
